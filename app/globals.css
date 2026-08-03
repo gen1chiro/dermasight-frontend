@@ -36,3 +36,7 @@
 @utility hero-gradient {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.20) 30%, rgba(8, 65, 195, 0.2) 60%, rgba(9, 38, 96, 0.5) 75%, #102958 100%);
 }
+
+@utility shadow-inner-white {
+  @apply border border-white/40 shadow-[0_3px_6px_0_rgba(0,0,0,0.20),0_3px_6px_2px_rgba(255,255,255,0.24)_inset]
+}
