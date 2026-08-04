@@ -40,3 +40,7 @@
 @utility shadow-inner-white {
   @apply border border-white/40 shadow-[0_3px_6px_0_rgba(0,0,0,0.20),0_3px_6px_2px_rgba(255,255,255,0.24)_inset]
 }
+
+@utility section-header {
+  @apply font-serif text-4xl lg:text-5xl
+}

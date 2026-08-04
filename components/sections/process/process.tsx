@@ -9,7 +9,7 @@ const Process = () => {
         <div className="w-full flex flex-col items-start justify-start gap-2 lg:flex-row lg:items-end">
           <div className="flex flex-col items-start gap-1">
             <Eyebrow text="The Process"/>
-            <h1 className="font-serif text-4xl lg:text-5xl">How Dermasight Works</h1>
+            <h1 className="section-header">How Dermasight Works</h1>
           </div>
           <div className="flex-1 text-base xl:text-lg font-sans lg:text-right">
             <p className="hidden sm:block">Dermasight combines image analysis with deep learning to assess</p>
