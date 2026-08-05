@@ -4,7 +4,7 @@ import Performance from "@/components/sections/performance/performance";
 
 const Page = () => {
   return (
-    <main className="flex flex-col items-center w-full min-h-dvh gap-40">
+    <main className="flex flex-col items-center w-full gap-40">
       <HeroDesktop />
       <Process />
       <Performance />
