@@ -44,3 +44,11 @@
 @utility section-header {
   @apply font-serif text-4xl lg:text-5xl
 }
+
+@utility w-section {
+  @apply w-11/12 max-w-7xl
+}
+
+@utility footer-gradient {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(96, 165, 250, 0.50) 50%, #042392 100%);
+}

@@ -4,7 +4,7 @@ import { performanceData } from "@/lib/landing-data";
 
 const Performance = () => {
   return (
-    <section className="flex flex-col gap-10 w-11/12 max-w-7xl text-stone-700">
+    <section className="flex flex-col gap-10 w-section">
       <div className="flex flex-col items-center gap-1">
         <Eyebrow text="Benchmarked and Validated" />
         <h1 className="section-header">Performance You Can Trust</h1>

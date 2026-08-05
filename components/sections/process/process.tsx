@@ -4,7 +4,7 @@ import { processSteps } from "@/lib/landing-data";
 
 const Process = () => {
   return (
-    <section className="flex flex-col gap-10 w-11/12 max-w-7xl text-stone-700">
+    <section className="flex flex-col gap-10 w-section">
       <div className="w-full">
         <div className="w-full flex flex-col items-start justify-start gap-2 lg:flex-row lg:items-end">
           <div className="flex flex-col items-start gap-1">
