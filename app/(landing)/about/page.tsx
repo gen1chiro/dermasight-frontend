@@ -1,10 +1,10 @@
-import React from 'react';
+import About from "@/components/about/about";
 
 const Page = () => {
   return (
-    <div>
-      ABOUT
-    </div>
+    <main className="flex flex-col items-center w-full mt-24">
+      <About />
+    </main>
   );
 };
 

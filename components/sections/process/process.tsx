@@ -1,10 +1,10 @@
 import Eyebrow from "@/components/shared/eyebrow";
 import ProcessTile from "@/components/sections/process/process-tile";
-import { processSteps } from "@/lib/landing-data";
+import { processData } from "@/lib/landing-data";
 
 const Process = () => {
   return (
-    <section className="flex flex-col gap-10 w-11/12 max-w-7xl text-stone-700">
+    <section className="flex flex-col gap-10 w-section">
       <div className="w-full">
         <div className="w-full flex flex-col items-start justify-start gap-2 lg:flex-row lg:items-end">
           <div className="flex flex-col items-start gap-1">
@@ -23,7 +23,7 @@ const Process = () => {
       </div>
       <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-4">
         {
-          processSteps.map(({id, header, description}) => (
+          processData.map(({id, header, description}) => (
             <ProcessTile key={id} id={id} header={header} description={description} />
           ))
         }
