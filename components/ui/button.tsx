@@ -17,7 +17,7 @@ const buttonVariants = cva(
           "bg-red-500 text-white shadow-inner-white hover:bg-red-600 focus-visible:ring-red-500",
       },
       size: {
-        sm: "px-3 py-1 text-sm",
+        sm: "px-3 py-1 text-xs sm:text-sm",
         md: "px-4 text-sm md:text-base py-1",
         lg: "px-8 py-1 text-base xl:text-xl",
         icon: "h-10 w-10",

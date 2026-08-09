@@ -2,7 +2,7 @@ import Button from "@/components/ui/button";
 
 const HeroDesktop = () => {
   return (
-    <section className="w-full h-dvh p-2 max-h-[1080px] flex flex-col items-center">
+    <section className="hidden w-full h-dvh p-2 max-h-[1080px] md:flex flex-col items-center">
       <div className="relative flex flex-col justify-end w-full max-w-[1920px] h-full  rounded-xl overflow-hidden p-10">
         {/*video*/}
         <video
