@@ -1,4 +1,5 @@
 import Button from "@/components/ui/button";
+import Link from "next/link";
 
 const HeroMobile = () => {
   return (
@@ -9,8 +10,12 @@ const HeroMobile = () => {
         </h1>
         <p className="text-base">Upload a photo. Get an instant, computer vision-driven assessment to help you understand your skin health and know when to see a dermatologist.</p>
         <div>
-          <Button variant="primary" size="sm" className="mr-1 sm:mr-2">Get Started</Button>
-          <Button variant="secondary" size="sm">Learn More</Button>
+          <Button variant="primary" size="sm" className="mr-1 sm:mr-2">
+            <Link href="/app">Get Started</Link>
+          </Button>
+          <Button variant="secondary" size="sm">
+            <Link href="/features">Learn More</Link>
+          </Button>
         </div>
       </div>
       <video

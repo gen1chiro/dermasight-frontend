@@ -1,4 +1,5 @@
 import Button from "@/components/ui/button";
+import Link from "next/link";
 
 const HeroDesktop = () => {
   return (
@@ -25,8 +26,12 @@ const HeroDesktop = () => {
             Upload a photo. Get an instant, computer vision-driven assessment to help you understand your skin health and know when to see a dermatologist.
           </p>
           <div>
-            <Button variant="primary" size="lg" className="mr-2 xl:mr-4">Get Started</Button>
-            <Button variant="secondary" size="lg">Learn More</Button>
+            <Button variant="primary" size="lg" className="mr-2 xl:mr-4">
+              <Link href="/app">Get Started</Link>
+            </Button>
+            <Button variant="secondary" size="lg">
+              <Link href="/features">Learn More</Link>
+            </Button>
           </div>
         </div>
 

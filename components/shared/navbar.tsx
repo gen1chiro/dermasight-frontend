@@ -13,7 +13,9 @@ const Navbar = () => {
       <div className="hidden sm:flex items-center gap-5 font-mono text-sm text-white">
         <Link href="/features" className="hover:underline decoration-dotted">Features</Link>
         <Link href="/about" className="hover:underline decoration-dotted">About</Link>
-        <Button variant="outline" size="sm">Get Started</Button>
+        <Button variant="outline" size="sm">
+          <Link href="/app">Get Started</Link>
+        </Button>
       </div>
       <Menu className="sm:hidden text-white"/>
     </nav>
