@@ -10,10 +10,10 @@ const HeroMobile = () => {
         </h1>
         <p className="text-base">Upload a photo. Get an instant, computer vision-driven assessment to help you understand your skin health and know when to see a dermatologist.</p>
         <div>
-          <Button variant="primary" size="sm" className="mr-1 sm:mr-2">
+          <Button variant="primary" size="sm" className="mr-1 sm:mr-2" asChild>
             <Link href="/app">Get Started</Link>
           </Button>
-          <Button variant="secondary" size="sm">
+          <Button variant="secondary" size="sm" asChild>
             <Link href="/features">Learn More</Link>
           </Button>
         </div>

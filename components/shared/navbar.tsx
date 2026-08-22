@@ -28,7 +28,7 @@ const Navbar = () => {
         <div className="hidden sm:flex items-center gap-5 font-mono text-sm text-white">
           <Link href="/features" className="hover:underline decoration-dotted">Features</Link>
           <Link href="/about" className="hover:underline decoration-dotted">About</Link>
-          <Button variant="outline" size="sm">
+          <Button variant="outline" size="sm" asChild>
             <Link href="/app">Get Started</Link>
           </Button>
         </div>
@@ -40,8 +40,8 @@ const Navbar = () => {
           className="sm:hidden px-2 -mr-2 text-white"
         >
           <span className="relative block h-6 w-6">
-            <Menu className={`absolute inset-0 h-6 w-6 transition-all duration-300 ${isOpen ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}/>
-            <X className={`absolute inset-0 h-6 w-6 transition-all duration-300 ${isOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}/>
+            <Menu className={`absolute inset-0 h-6 w-6 transition-all duration-200 ${isOpen ? "opacity-0 rotate-90 scale-75" : "opacity-100 rotate-0 scale-100"}`}/>
+            <X className={`absolute inset-0 h-6 w-6 transition-all duration-200 ${isOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-75"}`}/>
           </span>
         </button>
       </div>
@@ -51,7 +51,7 @@ const Navbar = () => {
             <Link href="/features" onClick={() => setIsOpen(false)} className="hover:underline decoration-dotted">Features</Link>
             <Link href="/about" onClick={() => setIsOpen(false)} className="hover:underline decoration-dotted">About</Link>
             <div>
-              <Button variant="outline" size="sm" onClick={() => setIsOpen(false)}>
+              <Button variant="outline" size="sm" className="w-full sm:w-auto" onClick={() => setIsOpen(false)} asChild>
                 <Link href="/app">Get Started</Link>
               </Button>
             </div>

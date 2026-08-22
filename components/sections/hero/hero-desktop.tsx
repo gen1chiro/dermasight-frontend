@@ -26,10 +26,10 @@ const HeroDesktop = () => {
             Upload a photo. Get an instant, computer vision-driven assessment to help you understand your skin health and know when to see a dermatologist.
           </p>
           <div>
-            <Button variant="primary" size="lg" className="mr-2 xl:mr-4">
+            <Button variant="primary" size="lg" className="mr-2 xl:mr-4" asChild>
               <Link href="/app">Get Started</Link>
             </Button>
-            <Button variant="secondary" size="lg">
+            <Button variant="secondary" size="lg" asChild>
               <Link href="/features">Learn More</Link>
             </Button>
           </div>

@@ -23,7 +23,7 @@ const FinalCta = () => {
       </div>
       <div className="max-w-sm xl:max-w-md flex flex-col items-start gap-2 text-base xl:text-lg font-sans">
         <p>Skin changes can be easy to overlook. Let Dermasight help you catch what matters, before it becomes a bigger concern.</p>
-        <Button variant="secondary">
+        <Button variant="secondary" asChild>
           <Link href="/app">Analyze a Photo</Link>
         </Button>
       </div>
