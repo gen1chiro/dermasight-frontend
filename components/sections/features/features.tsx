@@ -1,6 +1,6 @@
 import Eyebrow from "@/components/shared/eyebrow";
 import FeatureTile from "@/components/sections/features/feature-tile";
-import { featuresData } from "@/lib/landing-data";
+import { featuresData } from "@/lib/data";
 
 const Features = () => {
   return (

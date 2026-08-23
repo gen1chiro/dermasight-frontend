@@ -1,4 +1,5 @@
 import Eyebrow from "@/components/shared/eyebrow";
+import {Info} from "lucide-react";
 
 const About = () => {
   return (
@@ -21,7 +22,7 @@ const About = () => {
         <div className="w-full flex flex-col items-start gap-6">
           <p>Dermasight is a web-based application that uses computer vision and deep learning to analyze images of skin lesions. Developed as an undergraduate thesis project, it aims to explore how artificial intelligence can support early skin health awareness by providing users with an accessible, instant image-based assessment tool.</p>
           <p>The system is trained on publicly available dermoscopic image datasets and applies convolutional neural network techniques to classify and evaluate skin lesion characteristics. Beyond classification, Dermasight integrates large language models (LLMs) grounded in expert dermatological guidelines and clinical literature to generate clear, actionable recommendations.</p>
-          <p className="font-semibold text-stone-900">ⓘ Dermasight is intended to serve as a proof-of-concept for accessible, AI-assisted skin screening — not as a replacement for professional medical diagnosis.</p>
+          <p className="font-semibold text-stone-900"><Info className="w-3 h-3 inline mb-1" /> Dermasight is intended to serve as a proof-of-concept for accessible, AI-assisted skin screening — not as a replacement for professional medical diagnosis.</p>
         </div>
       </div>
       <div className="w-full flex flex-col items-start gap-6 text-sm xl:text-base">

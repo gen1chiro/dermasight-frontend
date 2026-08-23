@@ -52,3 +52,7 @@
 @utility footer-gradient {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 0%, rgba(96, 165, 250, 0.50) 50%, #042392 100%);
 }
+
+@utility app-gradient {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.00) 60%, rgba(96, 165, 250, 0.50) 100%);
+}

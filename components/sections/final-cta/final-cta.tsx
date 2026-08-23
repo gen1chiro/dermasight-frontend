@@ -3,6 +3,7 @@
 import Eyebrow from "@/components/shared/eyebrow";
 import Button from "@/components/ui/button";
 import {usePathname} from "next/navigation";
+import Link from "next/link";
 
 const routeMessages: Record<string, string> = {
   "/": "Early Detection Starts Today",
@@ -22,7 +23,9 @@ const FinalCta = () => {
       </div>
       <div className="max-w-sm xl:max-w-md flex flex-col items-start gap-2 text-base xl:text-lg font-sans">
         <p>Skin changes can be easy to overlook. Let Dermasight help you catch what matters, before it becomes a bigger concern.</p>
-        <Button variant="secondary">Analyze a Photo</Button>
+        <Button variant="secondary" asChild>
+          <Link href="/app">Analyze a Photo</Link>
+        </Button>
       </div>
     </section>
   );
