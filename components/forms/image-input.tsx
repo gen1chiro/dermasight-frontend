@@ -18,6 +18,7 @@ type ImageInputProps = {
 const ImageInput = ({ onFileSelect, preview, fileInfo, errors, clearFile}: ImageInputProps) => {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -54,10 +55,20 @@ const ImageInput = ({ onFileSelect, preview, fileInfo, errors, clearFile}: Image
             }
       `}
     >
+      {/*File upload*/}
       <input
         type="file"
         ref={inputRef}
         accept={ACCEPTED_TYPES.join(',')}
+        onChange={onChange}
+        className="hidden"
+      />
+      {/*Camera upload, redirects to file selection on desktop*/}
+      <input
+        type="file"
+        ref={cameraInputRef}
+        accept={ACCEPTED_TYPES.join(',')}
+        capture="environment"
         onChange={onChange}
         className="hidden"
       />
@@ -78,7 +89,7 @@ const ImageInput = ({ onFileSelect, preview, fileInfo, errors, clearFile}: Image
               <p className="text-base sm:text-xl">Choose an image or drag & drop it here</p>
               <p className="font-mono text-light text-stone-400 text-xs sm:text-sm">JPEG, PNG, HEIC, and WEBP formats, upto 10MB</p>
               <div className="flex gap-2 mt-3" onClick={(e) => e.stopPropagation()}>
-                <Button variant="outline" size="sm" type="button">Take a Photo</Button>
+                <Button variant="outline" size="sm" type="button" onClick={() => cameraInputRef.current?.click()}>Take a Photo</Button>
                 <Button variant="outline" size="sm" type="button" onClick={() => inputRef.current?.click()}>Browse Files</Button>
               </div>
               {errors && <p className="text-xs font-mono text-red-400 mt-3"><TriangleAlert className="inline w-3 h-3 mb-1 mr-1" />{errors}</p>}
