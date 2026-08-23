@@ -18,7 +18,7 @@ export const imageFileSchema = z
 
 export const uploadFormSchema = z.object({
   image: imageFileSchema.nullable().refine((file) => file !== null, {
-    message: 'Please upload an image before analyzing.',
+    message: 'Please upload or select an image before analyzing.',
   }),
   consent: z.literal(true, {
     error: 'You must acknowledge this before continuing.',

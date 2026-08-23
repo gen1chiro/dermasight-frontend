@@ -1,6 +1,6 @@
 import Eyebrow from "@/components/shared/eyebrow";
 import PerformanceTile from "@/components/sections/performance/performance-tile";
-import { performanceData } from "@/lib/landing-data";
+import { performanceData } from "@/lib/data";
 
 const Performance = () => {
   return (

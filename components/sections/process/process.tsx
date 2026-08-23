@@ -1,6 +1,6 @@
 import Eyebrow from "@/components/shared/eyebrow";
 import ProcessTile from "@/components/sections/process/process-tile";
-import { processData } from "@/lib/landing-data";
+import { processData } from "@/lib/data";
 
 const Process = () => {
   return (

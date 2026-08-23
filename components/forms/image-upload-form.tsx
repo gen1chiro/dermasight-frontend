@@ -1,6 +1,6 @@
 "use client";
 
-import {Info, TriangleAlert} from "lucide-react";
+import {TriangleAlert} from "lucide-react";
 import ImageUpload from "@/components/forms/image-upload";
 import Button from "@/components/ui/button";
 import Link from "next/link";
@@ -24,33 +24,16 @@ const ImageUploadForm = () => {
   })
 
   const onSubmit = async () => {
-    //simulate loading
+    // Simulate loading
     const delay = 2000
     await new Promise((resolve) => setTimeout(resolve, delay));
-    // Handle form submission
+
+    // Handle form submission here
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col items-start gap-4">
-      <div className="w-full flex flex-col gap-1">
-        <h2 className="text-lg lg:text-2xl">Upload an Image</h2>
-        <ImageUpload onValidImage={(file) => setValue('image', file as File)} />
-        <p className="font-mono text-xs text-stone-500 font-light flex items-start gap-1">
-          <Info className="w-3 h-3 mt-[2px]" />
-          For best results, use good lighting and a clear, close-up shot of the lesion.
-        </p>
-        {errors.image && <p className="text-xs font-mono text-red-400 mt-3"><TriangleAlert className="inline w-3 h-3 mb-1 mr-1" />{errors.image.message}</p>}
-      </div>
-      <div className="w-full flex flex-col gap-1">
-        <h2 className="text-lg lg:text-2xl">Or try it with these example images</h2>
-        <div className="w-full flex justify-between gap-1">
-          {/*placeholders for example images*/}
-          <div className="bg-stone-200 w-full rounded-md aspect-square"></div>
-          <div className="bg-stone-200 w-full rounded-md aspect-square"></div>
-          <div className="bg-stone-200 w-full rounded-md aspect-square"></div>
-          <div className="bg-stone-200 w-full rounded-md aspect-square"></div>
-        </div>
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col items-start gap-6">
+      <ImageUpload setValue={setValue} error={errors.image?.message} />
       <div className="w-full flex flex-col gap-4 mt-4">
         <div className="w-full flex flex-col">
           <div className="w-full flex items-start gap-2">
