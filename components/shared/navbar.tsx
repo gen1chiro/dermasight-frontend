@@ -65,7 +65,7 @@ const Navbar = ({ variation }: NavbarProps) => {
         </div>
       </nav>
     ) : (
-      <nav className={`fixed top-3 left-3 ${isOpen ? 'w-xs' : 'w-1/4 '} max-w-xs flex flex-col rounded-lg bg-glass-black px-3 py-1 transition-[width] z-100`}>
+      <nav className={`fixed top-3 left-4 ${isOpen ? 'w-xs' : 'w-1/4 '} max-w-xs flex flex-col rounded-lg bg-glass-black px-3 py-1 transition-[width] z-100`}>
         <div className="w-full flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 h-7" onClick={() => setIsOpen(false)}>
             <DermasightLogo />
