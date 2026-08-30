@@ -5,7 +5,7 @@ type ConfidenceBarProps = {
 
 const ConfidenceBar = ({ confidenceScore }: ConfidenceBarProps) => {
   return (
-    <div className="w-full rounded-full h-2 bg-stone-200">
+    <div className="w-full rounded-full min-h-[6px] bg-stone-200">
       <div
         className="h-full rounded-full relative bg-[linear-gradient(90deg,#60A5FA_0%,#4378D8_48.08%,#1E40AF_100%)]"
         style={{ width: `${confidenceScore}%` }}
