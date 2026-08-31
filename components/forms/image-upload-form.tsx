@@ -1,10 +1,9 @@
 "use client";
 
-import {TriangleAlert} from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import ImageUpload from "@/components/forms/image-upload";
 import Button from "@/components/ui/button";
 import Link from "next/link";
-import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadFormSchema, UploadFormInput } from "@/lib/schemas/image";
@@ -13,17 +12,23 @@ import { useRouter } from "next/navigation";
 
 const ImageUploadForm = () => {
   const {
+    register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<UploadFormInput>({
     resolver: zodResolver(uploadFormSchema),
+    reValidateMode: "onSubmit",
     defaultValues: {
       image: null,
-      consent: undefined,
+      consent: false as unknown as true,
     },
   })
   const router = useRouter();
+  
+  // users can only submit when the checkbox is checked
+  const isChecked = watch('consent')
 
   const onSubmit = async () => {
     // Simulate loading
@@ -44,10 +49,8 @@ const ImageUploadForm = () => {
             <input
               type="checkbox"
               id="consent"
-              onChange={(e) =>
-                setValue('consent', e.target.checked as true)
-              }
-              className="accent-stone-700 mt-[2px] sm:mt-1"
+              {...register('consent')}
+              className="accent-stone-700 mt-0.5 sm:mt-1"
             />
             <label htmlFor="consent" className="text-xs sm:text-sm text-stone-500 font-mono">
               I understand that Dermasight is a research prototype and its results,
@@ -64,7 +67,7 @@ const ImageUploadForm = () => {
           <Button
             className="w-full"
             type="submit"
-            disabled={isSubmitting}
+            disabled={!isChecked || isSubmitting}
           >
             {isSubmitting ? <p className="flex items-center gap-2"><Spinner />Analyzing</p> : 'Analyze'}
           </Button>
