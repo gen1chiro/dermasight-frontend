@@ -25,7 +25,7 @@ const About = () => {
           <p className="font-semibold text-stone-900"><Info className="w-3 h-3 inline mb-1" /> Dermasight is intended to serve as a proof-of-concept for accessible, AI-assisted skin screening — not as a replacement for professional medical diagnosis.</p>
         </div>
       </div>
-      <div className="w-full flex flex-col items-start gap-6 text-sm xl:text-base">
+      <div className="w-full flex flex-col items-start gap-1 text-sm xl:text-base">
         <h1 className="font-serif text-3xl xl:text-4xl">Project Background</h1>
         <p>This project was developed as part of the undergraduate thesis requirement at the University of St. La Salle - Bacolod, College of Computing Studies. It reflects the researchers&apos; exploration of real-world applications of computer vision, particularly in the context of healthcare accessibility and early detection.</p>
       </div>

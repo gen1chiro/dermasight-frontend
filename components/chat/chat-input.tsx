@@ -1,0 +1,67 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import { ArrowUp } from "lucide-react";
+import FollowUpForm from "@/components/forms/follow-up-form";
+import FollowUpQuery from "@/components/chat/follow-up-query";
+
+type ChatInputProps = {
+  onSubmit: (message: string) => void;
+};
+
+const ChatInput = ({ onSubmit }: ChatInputProps) => {
+  const [value, setValue] = useState("");
+  const [showFollowUpQuery, setShowFollowUpQuery] = useState(true);
+  const [showFollowUpForm, setShowFollowUpForm] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const textarea = textareaRef.current;
+
+    if (!textarea) return;
+
+    const maxHeight = 240;
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, maxHeight)}px`;
+  }, [value]);
+
+  const handleSubmit = () => {
+    if (!value.trim()) return;
+    onSubmit(value)
+    setValue('');
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-1 w-full sticky bottom-0 pb-4 rounded-t-lg bg-[linear-gradient(180deg,transparent_0%,transparent_75%,lab(82_-4.92_-22.56)_75%,lab(82_-4.92_-22.56)_100%)]">
+      { showFollowUpQuery && <FollowUpQuery setShowFollowUpForm={setShowFollowUpForm} setShowFollowUpQuery={setShowFollowUpQuery}/> }
+      { showFollowUpForm && <FollowUpForm setShowFollowUpForm={setShowFollowUpForm}/> }
+      <div className="flex items-end w-full rounded-lg p-2 bg-white border border-stone-300 shadow-[0_3px_6px_0_rgba(0,0,0,0.10)_inset]">
+        <textarea
+          ref={textareaRef}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          rows={1}
+          onKeyDown={handleKeyDown}
+          className="flex-1 resize-none outline-none min-h-16 overflow-y-auto"
+          placeholder="Ask Dermasight about the lesion...."
+        />
+        <button
+          onClick={handleSubmit}
+          disabled={!value.trim()}
+          className="rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white p-1 shadow-inner-white transition-colors duration-200"
+        >
+          <ArrowUp className="h-5 w-5"/>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default ChatInput;

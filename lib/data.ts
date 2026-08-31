@@ -1,3 +1,5 @@
+import { FieldName } from "@/lib/schemas/follow-up";
+
 export const processData = [
   {
     id: 1,
@@ -89,3 +91,67 @@ export const exampleImages = [
     label: 'Lesion example 4'
   },
 ]
+
+type FollowUpQuestion = {
+  name: FieldName;
+  question: string;
+  options: string[];
+  allowOther: boolean;
+}
+
+// Subject to change
+export const followUpQuestions: FollowUpQuestion[] = [
+  {
+    name: "duration",
+    question: "How long have you had this lesion?",
+    options: [
+      "Less than 1 month",
+      "1 – 6 months",
+      "6 – 12 months",
+      "More than a year",
+    ],
+    allowOther: true,
+  },
+  {
+    name: "changes",
+    question: "Has it changed in size, shape, or color?",
+    options: [
+      "Yes, noticeably",
+      "Slightly",
+      "No noticeable changes",
+      "Not sure"
+    ],
+    allowOther: true,
+  },
+  {
+    name: "symptoms",
+    question: "Does it itch, bleed, or hurt?",
+    options: [
+      "Yes",
+      "No",
+      "Sometimes"
+    ],
+    allowOther: true,
+  },
+  {
+    name: "history",
+    question: "Do you have a family history of skin cancer?",
+    options: [
+      "Yes",
+      "No",
+      "Not sure"
+    ],
+    allowOther: false,
+  },
+  {
+    name: "sunExposure",
+    question: "Has this area had frequent sun exposure?",
+    options: [
+      "Yes",
+      "Occasionally",
+      "Rarely",
+      "Not sure",
+    ],
+    allowOther: false,
+  }
+];

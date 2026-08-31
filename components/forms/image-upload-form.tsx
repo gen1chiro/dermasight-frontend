@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadFormSchema, UploadFormInput } from "@/lib/schemas/image";
 import Spinner from "@/components/shared/spinner";
+import { useRouter } from "next/navigation";
 
 const ImageUploadForm = () => {
   const {
@@ -22,6 +23,7 @@ const ImageUploadForm = () => {
       consent: undefined,
     },
   })
+  const router = useRouter();
 
   const onSubmit = async () => {
     // Simulate loading
@@ -29,6 +31,8 @@ const ImageUploadForm = () => {
     await new Promise((resolve) => setTimeout(resolve, delay));
 
     // Handle form submission here
+    // Sample to navigate to another page after submission
+    router.push("/app/123");
   }
 
   return (
