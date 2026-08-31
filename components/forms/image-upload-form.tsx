@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadFormSchema, UploadFormInput } from "@/lib/schemas/image";
 import Spinner from "@/components/shared/spinner";
 import { useRouter } from "next/navigation";
+import { analyze } from "@/app/actions/analyze";
 
 const ImageUploadForm = () => {
   const {
@@ -30,14 +31,28 @@ const ImageUploadForm = () => {
   // users can only submit when the checkbox is checked
   const isChecked = watch('consent')
 
-  const onSubmit = async () => {
-    // Simulate loading
-    const delay = 2000
-    await new Promise((resolve) => setTimeout(resolve, delay));
+  const onSubmit = async (data: UploadFormInput) => {
+    if (!data.image) {
+      return;
+    }
 
-    // Handle form submission here
-    // Sample to navigate to another page after submission
-    router.push("/app/123");
+    const formData = new FormData();
+    formData.append('image', data.image);
+    formData.append('consent', String(data.consent));
+
+    const result = await analyze(formData);
+    if (!result.success) {
+      console.error(result.error);
+      return;
+    }
+
+    console.log(result.data)
+    
+    const sessionId = crypto.randomUUID();
+
+    sessionStorage.setItem(`dermasight-analysis-${sessionId}`, JSON.stringify(result.data));
+
+    router.push(`/app/${sessionId}`);
   }
 
   return (
