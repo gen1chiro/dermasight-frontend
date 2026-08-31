@@ -27,35 +27,11 @@ const Results = ({ classification, riskLevel, confidenceScore }: ResultsProps) =
         </div>
       </div>
       <ConfidenceBar confidenceScore={confidenceScore} />
-      <div className="flex-1 mb-18">
+      <div>
         <p className="font-mono text-xs text-stone-500">Recommendations</p>
         <div className="flex flex-col">
           <h1 className="text-2xl">What This Means</h1>
           <p>This appears to be a common mole with regular borders and consistent coloring, typically considered non-cancerous.</p>
-        </div>
-        <div className="flex flex-col mt-2">
-          <h1 className="text-2xl">Recommended Next Steps</h1>
-          <ul className="list-disc list-inside">
-            <li>Continue routine self-monitoring for any changes in size, shape, or color</li>
-            <li>Take a photo every few months to track changes over time</li>
-            <li>Schedule a routine skin check at your next annual physical</li>
-          </ul>
-        </div>
-        <div className="flex flex-col mt-2">
-          <h1 className="text-2xl">Recommended Next Steps</h1>
-          <ul className="list-disc list-inside">
-            <li>Continue routine self-monitoring for any changes in size, shape, or color</li>
-            <li>Take a photo every few months to track changes over time</li>
-            <li>Schedule a routine skin check at your next annual physical</li>
-          </ul>
-        </div>
-        <div className="flex flex-col mt-2">
-          <h1 className="text-2xl">Recommended Next Steps</h1>
-          <ul className="list-disc list-inside">
-            <li>Continue routine self-monitoring for any changes in size, shape, or color</li>
-            <li>Take a photo every few months to track changes over time</li>
-            <li>Schedule a routine skin check at your next annual physical</li>
-          </ul>
         </div>
         <div className="flex flex-col mt-2">
           <h1 className="text-2xl">Recommended Next Steps</h1>

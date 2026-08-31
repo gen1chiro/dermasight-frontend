@@ -3,7 +3,11 @@
 import React, { useState, useRef, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
 
-const ChatInput = () => {
+type ChatInputProps = {
+  onSubmit: (message: string) => void;
+};
+
+const ChatInput = ({ onSubmit }: ChatInputProps) => {
   const [value, setValue] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -19,7 +23,7 @@ const ChatInput = () => {
 
   const handleSubmit = () => {
     if (!value.trim()) return;
-    // Handle the submission logic here
+    onSubmit(value)
     setValue('');
   };
 
