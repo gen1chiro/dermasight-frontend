@@ -16,6 +16,7 @@ const ImageUploadForm = () => {
     register,
     handleSubmit,
     setValue,
+    setError,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<UploadFormInput>({
@@ -41,12 +42,11 @@ const ImageUploadForm = () => {
     formData.append('consent', String(data.consent));
 
     const result = await analyze(formData);
+
     if (!result.success) {
-      console.error(result.error);
+      setError("root.serverError", { message: result.error });
       return;
     }
-
-    console.log(result.data)
     
     const sessionId = crypto.randomUUID();
 
@@ -74,6 +74,7 @@ const ImageUploadForm = () => {
             </label>
           </div>
           {errors.consent && <p className="text-xs font-mono text-red-400 mt-3"><TriangleAlert className="inline w-3 h-3 mb-1 mr-1" />{errors.consent.message}</p>}
+          {errors.root?.serverError && <p className="text-xs font-mono text-red-400 mt-3"><TriangleAlert className="inline w-3 h-3 mb-1 mr-1" />{errors.root.serverError.message}</p>}
         </div>
         <div className="w-full flex justify-center gap-1">
           <Button variant="secondary" className="w-full" asChild>
