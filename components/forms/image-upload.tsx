@@ -89,7 +89,7 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
       </div>
       <div className="w-full flex flex-col gap-1">
         <h2 className="text-lg lg:text-2xl">Or try it with these example images</h2>
-        <div className="w-full flex justify-between gap-1">
+        <div className="w-full flex justify-between gap-[2px] sm:gap-1">
           {/*placeholders for example images*/}
           {
             exampleImages.map(({id, ...image}) => (

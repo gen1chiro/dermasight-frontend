@@ -45,7 +45,7 @@ const ImageInput = ({ onFileSelect, preview, fileInfo, errors, clearFile}: Image
       onDrop={onDrop}
       onClick={() => {if (!preview) inputRef.current?.click()}}
       className={`
-        w-full h-50 sm:h-60
+        w-full h-auto
         border rounded-lg
         shadow-[inset_0_3px_6px_0_rgba(0,0,0,0.10)]
         transition-colors
@@ -74,10 +74,10 @@ const ImageInput = ({ onFileSelect, preview, fileInfo, errors, clearFile}: Image
       />
       {
         preview
-          ? <div className="w-full h-full flex flex-col gap-1">
+          ? <div className="w-full h-full flex flex-col items-center gap-1">
               {/*eslint-disable-next-line @next/next/no-img-element*/}
-              <img src={preview} alt="Selected preview" className="flex-1 min-h-0 w-full object-cover rounded-sm"/>
-              <div className="flex items-center justify-between px-2 py-1 border border-stone-300 rounded-sm shadow-[inset_0_3px_6px_0_rgba(131,131,131,0.24)]">
+              <img src={preview} alt="Selected preview" className="w-full flex-1 min-h-0 object-cover rounded-sm"/>
+              <div className="flex items-center justify-between w-full px-2 py-1 border border-stone-300 rounded-sm shadow-[inset_0_3px_6px_0_rgba(131,131,131,0.24)]">
                 <div className="flex flex-col">
                   <p className="text-sm">{fileInfo?.name}</p>
                   <p className="text-xs text-stone-500">{formatFileSize(fileInfo?.size)}</p>
@@ -85,7 +85,7 @@ const ImageInput = ({ onFileSelect, preview, fileInfo, errors, clearFile}: Image
                 <X className="w-5 h-5 cursor-pointer hover:text-black" onClick={(e) => { e.stopPropagation(); clearFile(); }}/>
               </div>
             </div>
-          : <div className="w-full h-full flex flex-col items-center justify-center text-center px-4">
+          : <div className="w-full h-full flex flex-col items-center justify-center text-center px-4 py-14 sm:py-18">
               <p className="text-base sm:text-xl">Choose an image or drag & drop it here</p>
               <p className="font-mono text-light text-stone-400 text-xs sm:text-sm">JPEG, PNG, HEIC, and WEBP formats, upto 10MB</p>
               <div className="flex gap-2 mt-3" onClick={(e) => e.stopPropagation()}>
