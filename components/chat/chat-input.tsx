@@ -1,15 +1,16 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, SquareIcon } from "lucide-react";
 import FollowUpForm from "@/components/forms/follow-up-form";
 import FollowUpQuery from "@/components/chat/follow-up-query";
 
 type ChatInputProps = {
   onSubmit: (message: string) => void;
+  loading: boolean;
 };
 
-const ChatInput = ({ onSubmit }: ChatInputProps) => {
+const ChatInput = ({ onSubmit, loading }: ChatInputProps) => {
   const [value, setValue] = useState("");
   const [showFollowUpQuery, setShowFollowUpQuery] = useState(true);
   const [showFollowUpForm, setShowFollowUpForm] = useState(false);
@@ -54,10 +55,10 @@ const ChatInput = ({ onSubmit }: ChatInputProps) => {
         />
         <button
           onClick={handleSubmit}
-          disabled={!value.trim()}
-          className="rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white p-1 shadow-inner-white transition-colors duration-200"
+          disabled={!value.trim() && !loading}
+          className={`rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white shadow-inner-white transition-colors duration-200 ${loading ? 'p-2' :  'p-1'}`}
         >
-          <ArrowUp className="h-5 w-5"/>
+          {loading ? <SquareIcon className="h-3 w-3 fill-white" /> : <ArrowUp className="h-5 w-5"/>}
         </button>
       </div>
     </div>

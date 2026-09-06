@@ -7,16 +7,24 @@ import ChatInput from "@/components/chat/chat-input";
 import ChatBubble from "@/components/chat/chat-bubble";
 import { AnalysisResult } from "@/lib/types";
 import { useSessionStorage } from "@/hooks/use-session-storage";
+import LogoLoader from "@/components/shared/logo-loader";
 
 const Page = () => {
   const [messages, setMessages] = useState<string[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
   const params = useParams<{ sessionId: string }>();
   
   const { value: analysis, isLoaded } = useSessionStorage<AnalysisResult | null>(`dermasight-analysis-${params.sessionId}`, null);
 
-  // NOTE: Add loading state 
   const handleSubmit = (message: string) => {
+    setLoading(true);
     setMessages(prevState => [...prevState, message]);
+
+    // Simulate loading
+    setTimeout(() => {
+      setLoading(false);
+    }, 5000);
+
   }
 
   return (
@@ -28,8 +36,9 @@ const Page = () => {
             <ChatBubble key={index} message={message}/>
           ))
         }
+        {loading && <p className="text-xs text-stone-500 animate-pulse flex items-center gap-3"><LogoLoader/>Generating insights</p>}
       </div>
-      <ChatInput onSubmit={handleSubmit}/>
+      <ChatInput onSubmit={handleSubmit} loading={loading}/>
     </div>
   );
 };
