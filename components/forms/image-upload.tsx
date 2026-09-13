@@ -1,6 +1,7 @@
 import {Info, TriangleAlert} from "lucide-react";
-import {useState} from "react";
+import {useRef, useState} from "react";
 import ImageInput from "@/components/forms/image-input";
+import Camera from "@/components/camera/camera";
 import {exampleImages} from "@/lib/data";
 import ExampleImage from "@/components/forms/example-image";
 import {imageFileSchema} from "@/lib/schemas/image";
@@ -15,6 +16,11 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
   const [fileInfo, setFileInfo] = useState<{ name: string; size: number } | null>(null);
   const [selectedExampleId, setSelectedExampleId] = useState<number | null>(null);
   const [errors, setErrors] = useState<string>("");
+  const [cameraOpen, setCameraOpen] = useState<boolean>(false);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   const acceptFile = (file: File, previewUrl: string) => {
     setPreview(previewUrl);
@@ -30,11 +36,12 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
     setValue('image', null);
   };
 
-  // Handle file upload from user
   const handleFileUpload = (file: File) => {
     setErrors("");
     setValue('image', null);
     if (preview) URL.revokeObjectURL(preview);
+
+    console.log(file)
 
     const result = imageFileSchema.safeParse(file);
 
@@ -43,13 +50,10 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
       return;
     }
 
-    // Preprocess step for image quality goes here
-
     const objectUrl = URL.createObjectURL(file);
     acceptFile(file, objectUrl);
   }
 
-  // Handle example image selection
   const handleExampleSelect = async (exampleImage: typeof exampleImages[number]) => {
     setErrors("");
     setValue('image', null);
@@ -61,8 +65,6 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
       const filename = exampleImage.src.split('/').pop()!;
       const file = new File([blob], filename, { type: blob.type });
 
-      // No preprocessing step needed for example images
-
       setSelectedExampleId(exampleImage.id);
       acceptFile(file, exampleImage.src);
     } catch {
@@ -70,12 +72,86 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
     }
   }
 
+  const stopCamera = () => {
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach(track => track.stop());
+      streamRef.current = null;
+    }
+  }
+
+  const startCamera = async () => {
+    setErrors("");
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setErrors("Camera not supported on this browser/connection. Try HTTPS.");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: 'environment',
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+        },
+      });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+      setCameraOpen(true);
+    } catch (err) {
+      const e = err as DOMException;
+      setErrors(`${e.name}: ${e.message}`);
+    }
+  }
+
+  const capturePhoto = () => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas) return;
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.drawImage(video, 0, 0);
+
+    canvas.toBlob(
+      (blob: Blob | null) => {
+        if (!blob) return;
+        const timestamp = Date.now();
+        const file = new File([blob], `photo-${timestamp}.jpg`, { type: 'image/jpeg' });
+        stopCamera();
+        setCameraOpen(false);
+        handleFileUpload(file);
+      },
+      'image/jpeg',
+      0.95
+    );
+  }
+
+  const handleCloseCamera = () => {
+    stopCamera();
+    setCameraOpen(false);
+  }
+
   return (
     <>
+      <Camera
+        isOpen={cameraOpen}
+        videoRef={videoRef}
+        canvasRef={canvasRef}
+        onCapture={capturePhoto}
+        onClose={handleCloseCamera}
+      />
       <div className="w-full flex flex-col gap-1">
         <h2 className="text-lg lg:text-2xl">Upload an Image</h2>
         <ImageInput
           onFileSelect={handleFileUpload}
+          onTakePhoto={startCamera}
           preview={preview}
           fileInfo={fileInfo}
           errors={errors}
@@ -90,7 +166,6 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
       <div className="w-full flex flex-col gap-1">
         <h2 className="text-lg lg:text-2xl">Or try it with these example images</h2>
         <div className="w-full flex justify-between gap-[2px] sm:gap-1">
-          {/*placeholders for example images*/}
           {
             exampleImages.map(({id, ...image}) => (
               <ExampleImage

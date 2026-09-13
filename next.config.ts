@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Add ip to check on mobile. remove if needed
-  allowedDevOrigins: ['192.168.1.11'],
+  // ngrok used to test on mobile as navigator.mediaDevices.getUserMedia() on unsecure networks
+  allowedDevOrigins: [
+    '192.168.1.11',
+    '*.ngrok-free.dev'
+  ],
 };
 
 export default nextConfig;

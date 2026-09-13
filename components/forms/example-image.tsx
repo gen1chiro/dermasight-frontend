@@ -23,7 +23,7 @@ const ExampleImage = ({id, src, label, selectedExampleId, onClick}: ExampleImage
         width={300}
         height={300}
         draggable={false}
-        className={`w-full h-full object-cover rounded-sm transition-all duration-200 grayscale hover:grayscale-0 ${isSelected ? 'grayscale-50' : 'grayscale'}`} />
+        className={`w-full h-full object-cover aspect-square rounded-sm transition-all duration-200 grayscale hover:grayscale-0 ${isSelected ? 'grayscale-50' : 'grayscale'}`} />
     </button>
   );
 };

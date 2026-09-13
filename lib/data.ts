@@ -155,3 +155,10 @@ export const followUpQuestions: FollowUpQuestion[] = [
     allowOther: false,
   }
 ];
+
+export const overlayCorners = [
+  'top-0 left-0 border-t-4 border-l-4',
+  'top-0 right-0 border-t-4 border-r-4',
+  'bottom-0 left-0 border-b-4 border-l-4',
+  'bottom-0 right-0 border-b-4 border-r-4',
+]
