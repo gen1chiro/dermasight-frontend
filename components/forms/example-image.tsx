@@ -9,19 +9,21 @@ type ExampleImageProps = {
 }
 
 const ExampleImage = ({id, src, label, selectedExampleId, onClick}: ExampleImageProps) => {
+  const isSelected = selectedExampleId === id;
+
   return (
     <button
       type="button"
       onClick={() => onClick({id, src, label})}
-      className={`bg-stone-200 rounded-md w-full aspect-square border-2 ${selectedExampleId === id ? 'border-dashed border-stone-500' : 'border-transparent'} hover:border-stone-400`}
+      className={`bg-stone-200 rounded-md w-full aspect-square border-2 ${isSelected ? 'border-dashed border-stone-500' : 'border-transparent'} hover:border-stone-400`}
     >
       <Image
         src={src}
         alt={label}
-        width={120}
-        height={120}
+        width={300}
+        height={300}
         draggable={false}
-        className="w-full h-full object-cover rounded-sm" />
+        className={`w-full h-full object-cover aspect-square rounded-sm transition-all duration-200 grayscale hover:grayscale-0 ${isSelected ? 'grayscale-50' : 'grayscale'}`} />
     </button>
   );
 };

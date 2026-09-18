@@ -72,22 +72,22 @@ export const featuresData = [
 export const exampleImages = [
   {
     id: 1,
-    src: '/images/sample-1.png',
+    src: '/images/image-1.png',
     label: 'Lesion example 1'
   },
   {
     id: 2,
-    src: '/images/sample-2.png',
+    src: '/images/image-2.png',
     label: 'Lesion example 2'
   },
   {
     id: 3,
-    src: '/images/sample-3.png',
+    src: '/images/image-3.png',
     label: 'Lesion example 3'
   },
   {
     id: 4,
-    src: '/images/sample-4.png',
+    src: '/images/image-4.png',
     label: 'Lesion example 4'
   },
 ]
@@ -155,3 +155,10 @@ export const followUpQuestions: FollowUpQuestion[] = [
     allowOther: false,
   }
 ];
+
+export const overlayCorners = [
+  'top-0 left-0 border-t-4 border-l-4',
+  'top-0 right-0 border-t-4 border-r-4',
+  'bottom-0 left-0 border-b-4 border-l-4',
+  'bottom-0 right-0 border-b-4 border-r-4',
+]
