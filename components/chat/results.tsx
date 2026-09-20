@@ -2,6 +2,14 @@ import ConfidenceBar from "@/components/chat/confidence-bar";
 import LogoLoader from "@/components/shared/logo-loader";
 import { formatClassification } from "@/lib/utils";
 import Image from "next/image";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+const cleanMarkdown = (text: string) =>
+  text
+    .replace(/^[-*_]{3,}\s*$/gm, "")
+    .replace(/\n{3,}/g, "\n")
+    .replace(/<br\s*\/?>/g, "") ;
 
 type ResultsProps = {
   classification: string;
@@ -52,7 +60,9 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
           </div>
         )}
         {props.recommendation && (
-          <p className="text-sm sm:text-base mt-2">{props.recommendation}</p>
+          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{cleanMarkdown(props.recommendation)}</ReactMarkdown>
+          </div>
         )}
         {props.recommendLoading && props.recommendation && (
           <div className="flex items-center gap-3 mt-2">
