@@ -1,5 +1,15 @@
 import ConfidenceBar from "@/components/chat/confidence-bar";
+import LogoLoader from "@/components/shared/logo-loader";
+import { formatClassification } from "@/lib/utils";
 import Image from "next/image";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+const cleanMarkdown = (text: string) =>
+  text
+    .replace(/^[-*_]{3,}\s*$/gm, "")
+    .replace(/\n{3,}/g, "\n")
+    .replace(/<br\s*\/?>/g, "") ;
 
 type ResultsProps = {
   classification: string;
@@ -7,27 +17,24 @@ type ResultsProps = {
   confidenceScore: number;
   processingTime: number;
   lesionROI: string;
+  recommendation?: string;
+  recommendLoading?: boolean;
 }
-
-const formatClassification = (classification: string) => 
-    classification
-      .replaceAll('-', ' ')
-      .toLowerCase()
-      .split(' ')
-      .map(word => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
-      .join(' ');
 
 const Results = ({ classification, riskLevel, confidenceScore, ...props }: ResultsProps) => {
   return (
     <>
       <div className="relative w-full aspect-video bg-stone-600 flex items-center justify-center text-white rounded-md">
-        <Image
-          src={ props.lesionROI }
-          alt="Segmented skin lesion"
-          fill
-          className="object-contain"
-          unoptimized
-        />
+        {
+          props.lesionROI &&
+          <Image
+            src={ props.lesionROI }
+            alt="Segmented skin lesion"
+            fill
+            className="object-contain"
+            unoptimized
+          />
+        }
       </div>
       <div className="flex flex-col sm:flex-row items-start justify-between w-full gap-2 sm:gap-0">
         <div className="flex flex-col items-start">
@@ -46,18 +53,22 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
       <ConfidenceBar confidenceScore={confidenceScore} />
       <div>
         <p className="font-mono text-xs text-stone-500">Recommendations</p>
-        <div className="flex flex-col">
-          <h1 className="text-xl sm:text-2xl">What This Means</h1>
-          <p className="text-sm sm:text-base">This appears to be a common mole with regular borders and consistent coloring, typically considered non-cancerous.</p>
-        </div>
-        <div className="flex flex-col mt-2">
-          <h1 className="text-xl sm:text-2xl">Recommended Next Steps</h1>
-          <ul className="list-disc list-inside text-sm sm:text-base">
-            <li>Continue routine self-monitoring for any changes in size, shape, or color</li>
-            <li>Take a photo every few months to track changes over time</li>
-            <li>Schedule a routine skin check at your next annual physical</li>
-          </ul>
-        </div>
+        {props.recommendLoading && !props.recommendation && (
+          <div className="flex items-center gap-3 mt-2">
+            <LogoLoader />
+            <p className="text-xs text-stone-500 animate-pulse">Generating recommendations</p>
+          </div>
+        )}
+        {props.recommendation && (
+          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{cleanMarkdown(props.recommendation)}</ReactMarkdown>
+          </div>
+        )}
+        {props.recommendLoading && props.recommendation && (
+          <div className="flex items-center gap-3 mt-2">
+            <LogoLoader />
+          </div>
+        )}
       </div>
     </>
   );
