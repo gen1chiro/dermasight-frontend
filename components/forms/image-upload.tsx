@@ -5,6 +5,7 @@ import Camera from "@/components/camera/camera";
 import {exampleImages} from "@/lib/data";
 import ExampleImage from "@/components/forms/example-image";
 import {imageFileSchema} from "@/lib/schemas/image";
+import {checkQuality} from "@/app/actions/check-quality";
 
 type ImageUploadProps = {
   setValue: (name: 'image', value: File | null) => void;
@@ -17,6 +18,7 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
   const [selectedExampleId, setSelectedExampleId] = useState<number | null>(null);
   const [errors, setErrors] = useState<string>("");
   const [cameraOpen, setCameraOpen] = useState<boolean>(false);
+  const [qualityChecking, setQualityChecking] = useState<boolean>(false);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -36,17 +38,31 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
     setValue('image', null);
   };
 
-  const handleFileUpload = (file: File) => {
+  const handleFileUpload = async (file: File) => {
     setErrors("");
     setValue('image', null);
     if (preview) URL.revokeObjectURL(preview);
-
-    console.log(file)
 
     const result = imageFileSchema.safeParse(file);
 
     if (!result.success) {
       setErrors(result.error.issues.map((e) => e.message).join(" "));
+      return;
+    }
+
+    setQualityChecking(true);
+
+    const qualityResult = await checkQuality(file);
+
+    setQualityChecking(false);
+
+    if (!qualityResult.success) {
+      setErrors(qualityResult.error);
+      return;
+    }
+
+    if (!qualityResult.data.passed) {
+      setErrors("Image is too blurry. Please use a sharper, well-lit photo.");
       return;
     }
 
@@ -156,6 +172,7 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
           fileInfo={fileInfo}
           errors={errors}
           clearFile={clearFile}
+          loading={qualityChecking}
         />
         <p className="font-mono text-xs text-stone-500 font-light flex items-start gap-1">
           <Info className="w-3 h-3 mt-[2px]" />
