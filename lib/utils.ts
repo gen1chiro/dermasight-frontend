@@ -41,3 +41,8 @@ export const formatClassification = (classification: string) =>
     .split(' ')
     .map(word => `${word.charAt(0).toUpperCase()}${word.slice(1)}`)
     .join(' ');
+
+export const cleanMarkdown = (text: string) =>
+  text
+    .replace(/^[-*_]{3,}\s*$/gm, "")
+    .replace(/\n{3,}/g, "\n");

@@ -7,7 +7,18 @@ export type AnalysisResult = {
 
 export type Result<T> = { success: true, data: T } | { success: false, error: string }
 
+export type QualityCheckResult = {
+    passed: boolean;
+    blur_score: number;
+    threshold: number;
+}
+
 export type RecommendationInput = {
     pred_idx: number;
     conf: number;
+};
+
+export type ChatMessage = {
+    role: "user" | "assistant";
+    content: string;
 };

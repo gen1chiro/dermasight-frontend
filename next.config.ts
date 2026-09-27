@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
     '192.168.1.11',
     '*.ngrok-free.dev'
   ],
+  experimental: {
+    serverActions: {
+      bodySizeLimit: '10mb',
+    },
+  },
 };
 
 export default nextConfig;
