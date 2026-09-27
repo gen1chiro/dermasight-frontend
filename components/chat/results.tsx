@@ -4,12 +4,12 @@ import { formatClassification } from "@/lib/utils";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import rehypeRaw from "rehype-raw";
 
 const cleanMarkdown = (text: string) =>
   text
     .replace(/^[-*_]{3,}\s*$/gm, "")
-    .replace(/\n{3,}/g, "\n")
-    .replace(/<br\s*\/?>/g, "") ;
+    .replace(/\n{3,}/g, "\n");
 
 type ResultsProps = {
   classification: string;
@@ -61,7 +61,7 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
         )}
         {props.recommendation && (
           <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base">
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>{cleanMarkdown(props.recommendation)}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{cleanMarkdown(props.recommendation)}</ReactMarkdown>
           </div>
         )}
         {props.recommendLoading && props.recommendation && (

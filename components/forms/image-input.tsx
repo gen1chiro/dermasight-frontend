@@ -83,7 +83,7 @@ const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clea
               </div>
             </div>
           : loading
-            ? <div className="w-full h-full flex flex-col items-center justify-center text-center px-4 py-14 sm:py-18">
+            ? <div className="w-full h-full flex flex-col items-center justify-center text-center px-4 py-14 sm:py-23">
                 <Spinner />
                 <p className="text-sm text-stone-500 mt-3">Checking image quality...</p>
               </div>
