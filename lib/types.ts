@@ -17,3 +17,8 @@ export type RecommendationInput = {
     pred_idx: number;
     conf: number;
 };
+
+export type ChatMessage = {
+    role: "user" | "assistant";
+    content: string;
+};

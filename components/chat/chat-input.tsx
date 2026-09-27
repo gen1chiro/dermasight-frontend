@@ -7,10 +7,11 @@ import FollowUpQuery from "@/components/chat/follow-up-query";
 
 type ChatInputProps = {
   onSubmit: (message: string) => void;
+  onAbort: () => void;
   loading: boolean;
 };
 
-const ChatInput = ({ onSubmit, loading }: ChatInputProps) => {
+const ChatInput = ({ onSubmit, onAbort, loading }: ChatInputProps) => {
   const [value, setValue] = useState("");
   const [showFollowUpQuery, setShowFollowUpQuery] = useState(true);
   const [showFollowUpForm, setShowFollowUpForm] = useState(false);
@@ -54,7 +55,7 @@ const ChatInput = ({ onSubmit, loading }: ChatInputProps) => {
           placeholder="Ask Dermasight about the lesion...."
         />
         <button
-          onClick={handleSubmit}
+          onClick={loading ? onAbort : handleSubmit}
           disabled={!value.trim() && !loading}
           className={`rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white shadow-inner-white transition-colors duration-200 ${loading ? 'p-2' :  'p-1'}`}
         >

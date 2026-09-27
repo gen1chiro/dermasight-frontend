@@ -5,11 +5,7 @@ import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
-
-const cleanMarkdown = (text: string) =>
-  text
-    .replace(/^[-*_]{3,}\s*$/gm, "")
-    .replace(/\n{3,}/g, "\n");
+import { cleanMarkdown } from "@/lib/utils";
 
 type ResultsProps = {
   classification: string;
