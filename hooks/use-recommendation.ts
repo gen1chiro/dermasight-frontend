@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useSessionStorage } from "@/hooks/use-session-storage";
-import { labelToIndex } from "@/lib/utils";
+import { labelToIndex, consumeEventStream } from "@/lib/utils";
 import type { AnalysisResult } from "@/lib/types";
 
 export function useRecommendation(
@@ -19,89 +19,70 @@ export function useRecommendation(
     null
   );
 
-  const [recommendLoading, setRecommendLoading] = useState(false);
   const [recommendError, setRecommendError] = useState<string | null>(null);
   const [streamedText, setStreamedText] = useState("");
   const accumulatedRef = useRef("");
 
-  useEffect(() => {
-    if (!isLoaded || !cacheLoaded) return;
-    if (recommendation !== null) return;
+  const predIdx = analysis ? labelToIndex[analysis.label] : undefined;
+  const confidence = analysis?.confidence;
 
-    const predIdx = labelToIndex[analysis?.label ?? ""];
-    if (predIdx === undefined || !analysis) return;
+  const shouldFetch =
+    isLoaded &&
+    cacheLoaded &&
+    recommendation === null &&
+    predIdx !== undefined &&
+    confidence !== undefined;
+
+  const recommendLoading = shouldFetch && recommendError === null;
+
+  useEffect(() => {
+    if (!shouldFetch) return;
 
     const controller = new AbortController();
-    setStreamedText("");
     accumulatedRef.current = "";
 
-    setRecommendLoading(true);
-    setRecommendError(null);
+    const fetchRecommendation = async () => {
+      try {
+        const res = await fetch("/api/recommend", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pred_idx: predIdx, conf: confidence }),
+          signal: controller.signal,
+        });
 
-    fetch("/api/recommend", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ pred_idx: predIdx, conf: analysis.confidence }),
-      signal: controller.signal,
-    })
-      .then(async (res) => {
         if (!res.ok) {
           const body = await res.json().catch(() => null);
           throw new Error(body?.error ?? `Request failed (${res.status})`);
         }
 
-        const reader = res.body!.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-        let errored = false;
+        const errored = await consumeEventStream(res, {
+          onToken: (text) => {
+            accumulatedRef.current += text;
+            setStreamedText(accumulatedRef.current);
+          },
+          onError: () =>
+            setRecommendError("Recommendation generation was unsuccessful."),
+        });
 
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const events = buffer.split("\n\n");
-          buffer = events.pop()!;
-
-          for (const event of events) {
-            if (!event.trim()) continue;
-            const lines = event.split("\n");
-            const eventType = lines
-              .find((l) => l.startsWith("event:"))
-              ?.slice(6)
-              .trim();
-            const rawData = lines
-              .filter((l) => l.startsWith("data:"))
-              .map((l) => l.slice(5).trimStart())
-              .join("\n");
-
-            if (eventType === "token") {
-              const { text } = JSON.parse(rawData);
-              accumulatedRef.current += text;
-              setStreamedText(accumulatedRef.current);
-            }
-
-            if (eventType === "error") {
-              errored = true;
-              setRecommendError("Recommendation generation was unsuccessful.");
-            }
-          }
-        }
-
-        if (!errored) {
+        if (!errored && !controller.signal.aborted) {
           setRecommendation(accumulatedRef.current);
         }
-        setRecommendLoading(false);
-      })
-      .catch((err) => {
-        if (err.name !== "AbortError") {
-          setRecommendError(err.message ?? "Could not reach the server.");
-          setRecommendLoading(false);
+      } catch (err: unknown) {
+        if (err instanceof Error && err.name !== "AbortError") {
+          setRecommendError(err.message || "Could not reach the server.");
         }
-      });
+      }
+    };
 
-    return () => controller.abort();
-  }, [analysis, isLoaded, cacheLoaded]);
+    fetchRecommendation();
+
+    return () => {
+      controller.abort();
+      accumulatedRef.current = "";
+      setStreamedText("");
+      setRecommendError(null);
+    };
+  }, [shouldFetch, predIdx, confidence, setRecommendation]);
 
   return {
     recommendation: recommendation ?? streamedText,

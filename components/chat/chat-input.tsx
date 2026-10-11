@@ -13,7 +13,7 @@ type ChatInputProps = {
 
 const ChatInput = ({ onSubmit, onAbort, loading }: ChatInputProps) => {
   const [value, setValue] = useState("");
-  const [showFollowUpQuery, setShowFollowUpQuery] = useState(true);
+  const [showFollowUpQuery, setShowFollowUpQuery] = useState(false);
   const [showFollowUpForm, setShowFollowUpForm] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 

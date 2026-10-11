@@ -32,7 +32,7 @@ export async function analyze(formData: FormData): Promise<Result<AnalysisResult
 
         console.log(JSON.stringify(data));
         return { success: true, data };
-    } catch (error) {
+    } catch {
         return { success: false, error: "Could not reach server" };
     }
 }
