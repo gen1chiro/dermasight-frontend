@@ -20,7 +20,7 @@ export async function checkQuality(file: File): Promise<Result<QualityCheckResul
         const data = await res.json();
 
         return { success: true, data };
-    } catch (error) {
+    } catch {
         return { success: false, error: "Could not reach server" };
     }
 }

@@ -19,31 +19,34 @@ export function useRecommendation(
     null
   );
 
-  const [recommendLoading, setRecommendLoading] = useState(false);
   const [recommendError, setRecommendError] = useState<string | null>(null);
   const [streamedText, setStreamedText] = useState("");
   const accumulatedRef = useRef("");
 
-  useEffect(() => {
-    if (!isLoaded || !cacheLoaded) return;
-    if (recommendation !== null) return;
+  const predIdx = analysis ? labelToIndex[analysis.label] : undefined;
+  const confidence = analysis?.confidence;
 
-    const predIdx = labelToIndex[analysis?.label ?? ""];
-    if (predIdx === undefined || !analysis) return;
+  const shouldFetch =
+    isLoaded &&
+    cacheLoaded &&
+    recommendation === null &&
+    predIdx !== undefined &&
+    confidence !== undefined;
+
+  const recommendLoading = shouldFetch && recommendError === null;
+
+  useEffect(() => {
+    if (!shouldFetch) return;
 
     const controller = new AbortController();
-    setStreamedText("");
     accumulatedRef.current = "";
-
-    setRecommendLoading(true);
-    setRecommendError(null);
 
     const fetchRecommendation = async () => {
       try {
         const res = await fetch("/api/recommend", {
           method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({pred_idx: predIdx, conf: analysis.confidence}),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pred_idx: predIdx, conf: confidence }),
           signal: controller.signal,
         });
 
@@ -58,29 +61,28 @@ export function useRecommendation(
             setStreamedText(accumulatedRef.current);
           },
           onError: () =>
-            setRecommendError(
-              "Recommendation generation was unsuccessful."
-            ),
+            setRecommendError("Recommendation generation was unsuccessful."),
         });
 
-        if (!errored) {
+        if (!errored && !controller.signal.aborted) {
           setRecommendation(accumulatedRef.current);
         }
       } catch (err: unknown) {
-        if (err instanceof DOMException && err.name !== "AbortError") {
-          setRecommendError(err.message ?? "Could not reach the server.");
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setRecommendLoading(false);
+        if (err instanceof Error && err.name !== "AbortError") {
+          setRecommendError(err.message || "Could not reach the server.");
         }
       }
     };
 
     fetchRecommendation();
 
-    return () => controller.abort();
-  }, [analysis, isLoaded, cacheLoaded]);
+    return () => {
+      controller.abort();
+      accumulatedRef.current = "";
+      setStreamedText("");
+      setRecommendError(null);
+    };
+  }, [shouldFetch, predIdx, confidence, setRecommendation]);
 
   return {
     recommendation: recommendation ?? streamedText,

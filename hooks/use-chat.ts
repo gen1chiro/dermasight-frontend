@@ -81,9 +81,9 @@ export function useChat(
         ]);
       }
     } catch (err: unknown) {
-      if (err instanceof DOMException && err.name !== "AbortError") {
+      if (!(err instanceof DOMException && err.name === "AbortError")) {
         setMessages(messages);
-        setChatError(err.message ?? "Could not reach the server.");
+        setChatError(err instanceof Error ? err.message : "Could not reach the server.");
       }
     } finally {
       setChatLoading(false);

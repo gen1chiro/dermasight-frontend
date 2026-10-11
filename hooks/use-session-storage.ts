@@ -1,47 +1,71 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from "react";
+
+const STORAGE_EVENT = "session-storage-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener(STORAGE_EVENT, callback);
+  return () => window.removeEventListener(STORAGE_EVENT, callback);
+}
+
+const noopSubscribe = () => () => {};
 
 export function useSessionStorage<T>(key: string, defaultValue: T) {
-    const [value, setValue] = useState<T>(defaultValue);
-    const [isLoaded, setLoaded] = useState(false);
+  const raw = useSyncExternalStore(
+    subscribe,
+    () => {
+      try {
+        return sessionStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    () => null
+  );
 
-    useEffect(() => {
-        try {
-            const cached = sessionStorage.getItem(key);
-            if (cached != null) {
-                setValue(JSON.parse(cached));
-            }
-        } catch (error) {
-            console.error(`Failed to fetch from SessionStorage. Key: [${key}]`);
-        } finally {
-            setLoaded(true);
-        }
-    }, [key]);
+  const isLoaded = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
 
-    const setCachedValue = (newVal: T) => {
-        try { 
-            setValue(newVal);
-            sessionStorage.setItem(key, JSON.stringify(newVal));
-        } catch (error) {
-            console.error(`Failed to write to SessionStorage. Key: [${key}], Value: [${newVal}]`);
-        }
-    };
-
-
-    const removeCachedValue = () => {
-        try {
-            sessionStorage.removeItem(key);
-            setValue(defaultValue);
-        } catch (error) {
-            console.error(`Failed to remove from SessionStorage. Key: [${key}]`);
-        }
-    };
-
-    return {
-        value,
-        setValue: setCachedValue,
-        removeCachedValue,
-        isLoaded
+  const parsed = useMemo(() => {
+    if (raw == null) return undefined;
+    try {
+      return JSON.parse(raw) as T;
+    } catch {
+      console.error(`Failed to parse SessionStorage value. Key: [${key}]`);
+      return undefined;
     }
+  }, [raw, key]);
+
+  const value = parsed === undefined ? defaultValue : parsed;
+
+  const setCachedValue = useCallback((newVal: T) => {
+      try {
+        sessionStorage.setItem(key, JSON.stringify(newVal));
+        window.dispatchEvent(new Event(STORAGE_EVENT));
+      } catch {
+        console.error(`Failed to write to SessionStorage. Key: [${key}]`);
+      }
+    },
+    [key]
+  );
+
+  const removeCachedValue = useCallback(() => {
+    try {
+      sessionStorage.removeItem(key);
+      window.dispatchEvent(new Event(STORAGE_EVENT));
+    } catch {
+      console.error(`Failed to remove from SessionStorage. Key: [${key}]`);
+    }
+  }, [key]);
+
+  return {
+    value,
+    setValue: setCachedValue,
+    removeCachedValue,
+    isLoaded,
+  };
 }

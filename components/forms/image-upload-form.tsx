@@ -30,6 +30,8 @@ const ImageUploadForm = () => {
   const router = useRouter();
   
   // users can only submit when the checkbox is checked
+  // disabled as this ia a React hookform api issue
+  // eslint-disable-next-line react-hooks/incompatible-library
   const isChecked = watch('consent')
 
   const onSubmit = async (data: UploadFormInput) => {
