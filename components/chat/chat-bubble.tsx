@@ -17,7 +17,7 @@ const ChatBubble = ({ role, content }: ChatBubbleProps) => {
     )
     : (
       <div className="w-full flex justify-end mt-4">
-        <div className="w-fit max-w-[75%] px-3 py-1 text-white bg-[linear-gradient(180deg,#366DF8_0%,#4378D8_100%)] shadow-inner-white rounded-md text-wrap text-sm sm:text-base">
+        <div className="w-fit max-w-[75%] break-all px-3 py-1 text-white bg-[linear-gradient(180deg,#366DF8_0%,#4378D8_100%)] shadow-inner-white rounded-md text-wrap text-sm sm:text-base">
           {content}
         </div>
       </div>

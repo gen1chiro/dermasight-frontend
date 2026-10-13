@@ -38,7 +38,7 @@ const Page = () => {
   }, [messages.length]);
 
   return (
-    <div className="w-11/12 max-w-2xl h-full flex flex-col mt-3 gap-4">
+    <div className="w-11/12 max-w-4xl h-full flex flex-col mt-6 gap-4">
       <div className="w-full flex flex-col gap-6 flex-1 mb-18">
         <Results
           classification={analysis?.label || "Unknown"}
