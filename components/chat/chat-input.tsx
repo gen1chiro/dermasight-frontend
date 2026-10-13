@@ -44,23 +44,26 @@ const ChatInput = ({ onSubmit, onAbort, loading }: ChatInputProps) => {
     <div className="flex flex-col gap-1 w-full sticky bottom-0 pb-4 rounded-t-lg bg-[linear-gradient(180deg,transparent_0%,transparent_75%,lab(82_-4.92_-22.56)_75%,lab(82_-4.92_-22.56)_100%)]">
       { showFollowUpQuery && <FollowUpQuery setShowFollowUpForm={setShowFollowUpForm} setShowFollowUpQuery={setShowFollowUpQuery}/> }
       { showFollowUpForm && <FollowUpForm setShowFollowUpForm={setShowFollowUpForm}/> }
-      <div className="flex items-end w-full rounded-lg p-2 bg-white border border-stone-300 shadow-[0_3px_6px_0_rgba(0,0,0,0.10)_inset]">
+      <div className="flex flex-col items-end w-full rounded-lg p-2 bg-white border border-stone-300 shadow-[0_3px_6px_0_rgba(0,0,0,0.10)_inset]">
         <textarea
           ref={textareaRef}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           rows={1}
           onKeyDown={handleKeyDown}
-          className="flex-1 resize-none outline-none min-h-16 overflow-y-auto"
-          placeholder="Ask Dermasight about the lesion...."
+          className="w-full flex-1 resize-none outline-none min-h-16 overflow-y-auto"
+          placeholder="Ask DermaSight about the lesion...."
         />
-        <button
-          onClick={loading ? onAbort : handleSubmit}
-          disabled={!value.trim() && !loading}
-          className={`rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white shadow-inner-white transition-colors duration-200 ${loading ? 'p-2' :  'p-1'}`}
-        >
-          {loading ? <SquareIcon className="h-3 w-3 fill-white" /> : <ArrowUp className="h-5 w-5"/>}
-        </button>
+        <div className="flex justify-between w-full">
+          <p className="mt-auto text-slate-400 text-sm">{value.length} / 1000</p>
+          <button
+            onClick={loading ? onAbort : handleSubmit}
+            disabled={!value.trim() && !loading}
+            className={`rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white shadow-inner-white transition-colors duration-200 ${loading ? 'p-2' :  'p-1'}`}
+          >
+            {loading ? <SquareIcon className="h-3 w-3 fill-white" /> : <ArrowUp className="h-5 w-5"/>}
+          </button>
+        </div>
       </div>
     </div>
   );
