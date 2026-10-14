@@ -29,6 +29,7 @@ type ResultsProps = {
 
 const Results = ({ classification, riskLevel, confidenceScore, ...props }: ResultsProps) => {
   const [activePhoto, setActivePhoto] = useState(0);
+  const [originalAspectRatio, setOriginalAspectRatio] = useState<string | null>(null);
 
   return (
     <>
@@ -47,7 +48,10 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
               </Button>
             ))}
           </div>
-          <div className="relative w-full overflow-hidden aspect-video bg-stone-600 text-white rounded-md">
+          <div
+            className="relative w-full overflow-hidden bg-stone-600 text-white rounded-md"
+            style={{ aspectRatio: originalAspectRatio ?? "16 / 9" }}
+          >
             <div
               className="absolute inset-0 flex transition-transform duration-300 ease-in-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${activePhoto * 100}%)` }}
@@ -62,7 +66,13 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
                         src={imageSrc}
                         alt={photo.alt}
                         fill
-                        className="object-contain"
+                        className={index === 0 ? "object-fill" : "object-contain"}
+                        onLoad={index === 1 ? (event) => {
+                          const { naturalWidth, naturalHeight } = event.currentTarget;
+                          if (naturalWidth && naturalHeight) {
+                            setOriginalAspectRatio(`${naturalWidth} / ${naturalHeight}`);
+                          }
+                        } : undefined}
                         unoptimized
                       />
                     )}
