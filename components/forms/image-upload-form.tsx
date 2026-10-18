@@ -11,7 +11,12 @@ import Spinner from "@/components/shared/spinner";
 import { useRouter } from "next/navigation";
 import { analyze } from "@/app/actions/analyze";
 
-const ImageUploadForm = () => {
+type ImageUploadFormProps = {
+  consentAccepted: boolean;
+  onRequestConsent: () => void;
+};
+
+const ImageUploadForm = ({ consentAccepted, onRequestConsent }: ImageUploadFormProps) => {
   const {
     register,
     handleSubmit,
@@ -59,7 +64,12 @@ const ImageUploadForm = () => {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col items-start gap-6">
-      <ImageUpload setValue={setValue} error={errors.image?.message} />
+      <ImageUpload
+        setValue={setValue}
+        error={errors.image?.message}
+        consentAccepted={consentAccepted}
+        onRequestConsent={onRequestConsent}
+      />
       <div className="w-full flex flex-col gap-4 mt-4">
         <div className="w-full flex flex-col">
           <div className="w-full flex items-start gap-2">
