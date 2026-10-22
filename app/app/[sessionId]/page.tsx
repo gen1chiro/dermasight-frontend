@@ -11,10 +11,15 @@ import { useSessionStorage } from "@/hooks/use-session-storage";
 import { useRecommendation } from "@/hooks/use-recommendation";
 import { useChat } from "@/hooks/use-chat";
 import type { AnalysisResult } from "@/lib/types";
+import { originalPhotoKey } from "@/lib/original-photo-storage";
 
 const Page = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const params = useParams<{ sessionId: string }>();
+  const { value: originalPhoto } = useSessionStorage<string | null>(
+    originalPhotoKey(params.sessionId),
+    null
+  );
 
   const { value: analysis, isLoaded } = useSessionStorage<AnalysisResult | null>(
     `dermasight-analysis-${params.sessionId}`,
@@ -38,7 +43,7 @@ const Page = () => {
   }, [messages.length]);
 
   return (
-    <div className="w-11/12 max-w-2xl h-full flex flex-col mt-3 gap-4">
+    <div className="w-11/12 max-w-4xl h-full flex flex-col 2xl:mt-6 mt-20 gap-4">
       <div className="w-full flex flex-col gap-6 flex-1 mb-18">
         <Results
           classification={analysis?.label || "Unknown"}
@@ -46,6 +51,7 @@ const Page = () => {
           confidenceScore={(analysis?.confidence || 0.0) * 100.0}
           processingTime={analysis?.processing_ms || 0.0}
           lesionROI={analysis?.roi_b64 || ""}
+          originalPhoto={originalPhoto || ""}
           recommendation={recommendation}
           recommendLoading={recommendLoading}
         />

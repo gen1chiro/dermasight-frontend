@@ -14,6 +14,8 @@ const buttonVariants = cva(
           "bg-zinc-800 text-white shadow-inner-white hover:bg-zinc-700 focus-visible:ring-zinc-400",
         outline:
           "bg-neutral-100 text-stone-900 border border-[#4d4d4d]/40 shadow-[0_3px_6px_0_rgba(0,0,0,0.20),0_3px_6px_2px_rgba(131,131,131,0.24)_inset] hover:bg-neutral-200 focus-visible:ring-neutral-400",
+        ghost:
+          "hover:text-blue-500 hover:bg-gray-400/20 duration-300 focus-visible:ring-blue-500",
         destructive:
           "bg-red-500 text-white shadow-inner-white hover:bg-red-600 focus-visible:ring-red-500",
       },

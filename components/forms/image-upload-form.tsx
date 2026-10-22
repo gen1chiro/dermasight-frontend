@@ -10,6 +10,7 @@ import { uploadFormSchema, UploadFormInput } from "@/lib/schemas/image";
 import Spinner from "@/components/shared/spinner";
 import { useRouter } from "next/navigation";
 import { analyze } from "@/app/actions/analyze";
+import { removeOriginalPhoto, saveOriginalPhoto } from "@/lib/original-photo-storage";
 
 const ImageUploadForm = () => {
   const {
@@ -52,7 +53,14 @@ const ImageUploadForm = () => {
     
     const sessionId = crypto.randomUUID();
 
-    sessionStorage.setItem(`dermasight-analysis-${sessionId}`, JSON.stringify(result.data));
+    try {
+      await saveOriginalPhoto(sessionId, data.image);
+      sessionStorage.setItem(`dermasight-analysis-${sessionId}`, JSON.stringify(result.data));
+    } catch {
+      removeOriginalPhoto(sessionId);
+      setError("root.serverError", { message: "Could not save this session in the browser. Try a smaller photo or free up browser storage." });
+      return;
+    }
 
     router.push(`/app/${sessionId}`);
   }
