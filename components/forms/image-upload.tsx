@@ -10,9 +10,11 @@ import {checkQuality} from "@/app/actions/check-quality";
 type ImageUploadProps = {
   setValue: (name: 'image', value: File | null) => void;
   error: string | undefined;
+  consentAccepted: boolean;
+  onRequestConsent: () => void;
 }
 
-const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
+const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: ImageUploadProps) => {
   const [preview, setPreview] = useState<string | null>(null);
   const [fileInfo, setFileInfo] = useState<{ name: string; size: number } | null>(null);
   const [selectedExampleId, setSelectedExampleId] = useState<number | null>(null);
@@ -39,6 +41,8 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
   };
 
   const handleFileUpload = async (file: File) => {
+    if (!consentAccepted) return;
+
     setErrors("");
     setValue('image', null);
     if (preview) URL.revokeObjectURL(preview);
@@ -96,6 +100,8 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
   }
 
   const startCamera = async () => {
+    if (!consentAccepted) return;
+
     setErrors("");
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -173,6 +179,8 @@ const ImageUpload = ({ setValue, error }: ImageUploadProps) => {
           errors={errors}
           clearFile={clearFile}
           loading={qualityChecking}
+          consentAccepted={consentAccepted}
+          onRequestConsent={onRequestConsent}
         />
         <p className="font-mono text-xs text-stone-500 font-light flex items-start gap-1">
           <Info className="w-3 h-3 mt-[2px]" />

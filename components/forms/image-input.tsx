@@ -16,36 +16,41 @@ type ImageInputProps = {
   errors?: string;
   clearFile: () => void;
   loading: boolean;
+  consentAccepted: boolean;
+  onRequestConsent: () => void;
 }
 
-const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clearFile, loading}: ImageInputProps) => {
+const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clearFile, loading, consentAccepted, onRequestConsent}: ImageInputProps) => {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const consentBlocked = !consentAccepted;
+
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) onFileSelect(file);
+    if (file && !consentBlocked) onFileSelect(file);
     e.target.value = "";
   }
 
   const onDrop = (e: React.DragEvent) => {
-    if (preview || loading) {
-      setIsDragging(false);
-      return;
-    }
-
     e.preventDefault();
     setIsDragging(false);
+
+    if (preview || loading || consentBlocked) return;
+
     const file = e.dataTransfer.files?.[0];
     if (file) onFileSelect(file);
   };
 
   return (
     <div
-      onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!consentBlocked) setIsDragging(true);
+      }}
       onDragLeave={() => setIsDragging(false)}
       onDrop={onDrop}
-      onClick={() => {if (!preview && !loading) inputRef.current?.click()}}
+      onClick={() => {if (!preview && !loading && !consentBlocked) inputRef.current?.click()}}
       className={`
         w-full h-auto
         rounded-lg
@@ -55,7 +60,9 @@ const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clea
               ? "border border-solid border-stone-300 p-1"
               : loading
                 ? "border border-solid border-blue-400 animate-pulse bg-stone-100"
-                : `border border-dashed cursor-pointer ${isDragging ? "border-blue-300 bg-blue-50" : "border-stone-500 bg-stone-100"}`
+                : consentBlocked
+                  ? "border border-dashed cursor-not-allowed border-stone-300 bg-stone-100"
+                  : `border border-dashed cursor-pointer ${isDragging ? "border-blue-300 bg-blue-50" : "border-stone-500 bg-stone-100"}`
             }
       `}
     >
@@ -66,7 +73,7 @@ const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clea
         accept={ACCEPTED_TYPES.join(',')}
         onChange={onChange}
         className="hidden"
-        disabled={loading}
+        disabled={loading || consentBlocked}
       />
 
       {
@@ -88,11 +95,29 @@ const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clea
                 <p className="text-sm text-stone-500 mt-3">Checking image quality...</p>
               </div>
             : <div className="w-full h-full flex flex-col items-center justify-center text-center px-4 py-14 sm:py-18">
-                <p className="text-base sm:text-xl">Choose an image or drag & drop it here</p>
-                <p className="font-mono text-light text-stone-400 text-xs sm:text-sm">JPEG, PNG, HEIC, and WEBP formats, upto 10MB</p>
+                {consentBlocked
+                  ? <>
+                      <p className="text-base sm:text-xl">
+                        Please agree to the{" "}
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); onRequestConsent(); }}
+                          className="underline text-stone-800 hover:text-black cursor-pointer"
+                        >
+                          consent
+                        </button>{" "}
+                        to upload images
+                      </p>
+                      <p className="font-mono text-light text-stone-400 text-xs sm:text-sm mt-1">Camera and file uploads are disabled until you agree. You can use the example images below.</p>
+                    </>
+                  : <>
+                      <p className="text-base sm:text-xl">Choose an image or drag &amp; drop it here</p>
+                      <p className="font-mono text-light text-stone-400 text-xs sm:text-sm">JPEG, PNG, HEIC, and WEBP formats, upto 10MB</p>
+                    </>
+                }
                 <div className="flex gap-2 mt-3" onClick={(e) => e.stopPropagation()}>
-                  <Button variant="outline" size="sm" type="button" onClick={onTakePhoto}>Take a Photo</Button>
-                  <Button variant="outline" size="sm" type="button" onClick={() => inputRef.current?.click()}>Browse Files</Button>
+                  <Button variant="outline" size="sm" type="button" onClick={onTakePhoto} disabled={consentBlocked}>Take a Photo</Button>
+                  <Button variant="outline" size="sm" type="button" onClick={() => inputRef.current?.click()} disabled={consentBlocked}>Browse Files</Button>
                 </div>
                 {errors && <p className="text-xs font-mono text-red-400 mt-3"><TriangleAlert className="inline w-3 h-3 mb-1 mr-1" />{errors}</p>}
               </div>
