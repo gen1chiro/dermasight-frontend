@@ -1,9 +1,9 @@
 import { NextRequest } from "next/server";
-import { recommendationSchema } from "@/lib/schemas/recommend";
+import { descriptionSchema } from "@/lib/schemas/describe";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const parsed = recommendationSchema.safeParse(body);
+  const parsed = descriptionSchema.safeParse(body);
 
   if (!parsed.success) {
     return new Response(
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
   }
 
   const res = await fetch(
-    `${process.env.BACKEND_API_URL}/api/v1/recommend`,
+    `${process.env.BACKEND_API_URL}/api/v1/describe`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -13,7 +13,7 @@ export type QualityCheckResult = {
     threshold: number;
 }
 
-export type RecommendationInput = {
+export type DescriptionInput = {
     pred_idx: number;
     conf: number;
 };

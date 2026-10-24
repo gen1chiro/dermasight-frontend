@@ -23,8 +23,8 @@ type ResultsProps = {
   processingTime: number;
   lesionROI: string;
   originalPhoto: string;
-  recommendation?: string;
-  recommendLoading?: boolean;
+  description?: string;
+  descriptionLoading?: boolean;
 }
 
 const Results = ({ classification, riskLevel, confidenceScore, ...props }: ResultsProps) => {
@@ -120,19 +120,19 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
         <ConfidenceBar confidenceScore={confidenceScore} />
       </div>
       <div>
-        <p className="font-mono text-xs text-stone-500">Recommendations</p>
-        {props.recommendLoading && !props.recommendation && (
+        <p className="font-mono text-xs text-stone-500">Description</p>
+        {props.descriptionLoading && !props.description && (
           <div className="flex items-center gap-3 mt-2">
             <LogoLoader />
-            <p className="text-xs text-stone-500 animate-pulse">Generating recommendations</p>
+            <p className="text-xs text-stone-500 animate-pulse">Generating description</p>
           </div>
         )}
-        {props.recommendation && (
+        {props.description && (
           <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{cleanMarkdown(props.recommendation)}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{cleanMarkdown(props.description)}</ReactMarkdown>
           </div>
         )}
-        {props.recommendLoading && props.recommendation && (
+        {props.descriptionLoading && props.description && (
           <div className="flex items-center gap-3 mt-2">
             <LogoLoader />
           </div>

@@ -8,7 +8,7 @@ import ChatInput from "@/components/chat/chat-input";
 import ChatBubble from "@/components/chat/chat-bubble";
 import LogoLoader from "@/components/shared/logo-loader";
 import { useSessionStorage } from "@/hooks/use-session-storage";
-import { useRecommendation } from "@/hooks/use-recommendation";
+import { useDescription } from "@/hooks/use-description";
 import { useChat } from "@/hooks/use-chat";
 import type { AnalysisResult } from "@/lib/types";
 import { originalPhotoKey } from "@/lib/original-photo-storage";
@@ -26,7 +26,7 @@ const Page = () => {
     null
   );
 
-  const { recommendation, recommendLoading, recommendError } = useRecommendation(
+  const { description, describeLoading, describeError } = useDescription(
     params.sessionId,
     analysis,
     isLoaded
@@ -35,7 +35,7 @@ const Page = () => {
   const { messages, sendMessage, chatLoading, chatError, abortChat } = useChat(
     params.sessionId,
     analysis,
-    recommendation
+    description
   );
 
   useLayoutEffect(() => {
@@ -52,8 +52,8 @@ const Page = () => {
           processingTime={analysis?.processing_ms || 0.0}
           lesionROI={analysis?.roi_b64 || ""}
           originalPhoto={originalPhoto || ""}
-          recommendation={recommendation}
-          recommendLoading={recommendLoading}
+          description={description}
+          descriptionLoading={describeLoading}
         />
         {messages.map((message, index) => (
           <ChatBubble key={index} role={message.role} content={message.content} />
@@ -69,10 +69,10 @@ const Page = () => {
             <LogoLoader />
           </div>
         )}
-        {(recommendError || chatError) && (
+        {(describeError || chatError) && (
           <p className="text-xs font-mono text-red-400 mt-2">
             <TriangleAlert className="inline w-3 h-3 mb-1 mr-1" />
-            {recommendError || chatError}
+            {describeError || chatError}
           </p>
         )}
       </div>

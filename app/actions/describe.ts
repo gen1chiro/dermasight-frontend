@@ -1,10 +1,10 @@
 'use server';
 
-import type { RecommendationInput, Result } from "@/lib/types";
-import { recommendationSchema } from "@/lib/schemas/recommend";
+import type { DescriptionInput, Result } from "@/lib/types";
+import { descriptionSchema } from "@/lib/schemas/describe";
 
-export async function recommend(input: RecommendationInput): Promise<Result<string>> {
-    const parsed = recommendationSchema.safeParse(input);
+export async function describe(input: DescriptionInput): Promise<Result<string>> {
+    const parsed = descriptionSchema.safeParse(input);
     if (!parsed.success) {
         return {
             success: false,

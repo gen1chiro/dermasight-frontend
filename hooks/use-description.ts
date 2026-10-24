@@ -5,21 +5,21 @@ import { useSessionStorage } from "@/hooks/use-session-storage";
 import { labelToIndex, consumeEventStream } from "@/lib/utils";
 import type { AnalysisResult } from "@/lib/types";
 
-export function useRecommendation(
+export function useDescription(
   sessionId: string,
   analysis: AnalysisResult | null,
   isLoaded: boolean
 ) {
   const {
-    value: recommendation,
-    setValue: setRecommendation,
+    value: description,
+    setValue: setDescription,
     isLoaded: cacheLoaded,
   } = useSessionStorage<string | null>(
-    `dermasight-recommendation-${sessionId}`,
+    `dermasight-description-${sessionId}`,
     null
   );
 
-  const [recommendError, setRecommendError] = useState<string | null>(null);
+  const [describeError, setDescribeError] = useState<string | null>(null);
   const [streamedText, setStreamedText] = useState("");
   const accumulatedRef = useRef("");
 
@@ -29,11 +29,11 @@ export function useRecommendation(
   const shouldFetch =
     isLoaded &&
     cacheLoaded &&
-    recommendation === null &&
+    description === null &&
     predIdx !== undefined &&
     confidence !== undefined;
 
-  const recommendLoading = shouldFetch && recommendError === null;
+  const describeLoading = shouldFetch && describeError === null;
 
   useEffect(() => {
     if (!shouldFetch) return;
@@ -41,9 +41,9 @@ export function useRecommendation(
     const controller = new AbortController();
     accumulatedRef.current = "";
 
-    const fetchRecommendation = async () => {
+    const fetchDescription = async () => {
       try {
-        const res = await fetch("/api/recommend", {
+        const res = await fetch("/api/describe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ pred_idx: predIdx, conf: confidence }),
@@ -61,32 +61,32 @@ export function useRecommendation(
             setStreamedText(accumulatedRef.current);
           },
           onError: () =>
-            setRecommendError("Recommendation generation was unsuccessful."),
+            setDescribeError("Description generation was unsuccessful."),
         });
 
         if (!errored && !controller.signal.aborted) {
-          setRecommendation(accumulatedRef.current);
+          setDescription(accumulatedRef.current);
         }
       } catch (err: unknown) {
         if (err instanceof Error && err.name !== "AbortError") {
-          setRecommendError(err.message || "Could not reach the server.");
+          setDescribeError(err.message || "Could not reach the server.");
         }
       }
     };
 
-    fetchRecommendation();
+    fetchDescription();
 
     return () => {
       controller.abort();
       accumulatedRef.current = "";
       setStreamedText("");
-      setRecommendError(null);
+      setDescribeError(null);
     };
-  }, [shouldFetch, predIdx, confidence, setRecommendation]);
+  }, [shouldFetch, predIdx, confidence, setDescription]);
 
   return {
-    recommendation: recommendation ?? streamedText,
-    recommendLoading,
-    recommendError,
+    description: description ?? streamedText,
+    describeLoading,
+    describeError,
   };
 }
