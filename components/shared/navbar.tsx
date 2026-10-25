@@ -5,6 +5,7 @@ import Link from "next/link";
 import Button from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 
 type NavbarProps = {
   variation: "landing" | "app";
@@ -12,6 +13,7 @@ type NavbarProps = {
 
 const Navbar = ({ variation }: NavbarProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const { sessionId } = useParams<{ sessionId?: string }>();
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 640px)");
@@ -89,7 +91,9 @@ const Navbar = ({ variation }: NavbarProps) => {
             <div className="flex flex-col gap-4 py-2 font-mono font-light text-white">
               <Link href="/" onClick={() => setIsOpen(false)} className="hover:underline decoration-dotted">Home</Link>
               <Link href="/app" onClick={() => setIsOpen(false)} className="hover:underline decoration-dotted">Analyze Another Image</Link>
-              <Link href="/app" onClick={() => setIsOpen(false)} className="hover:underline decoration-dotted">Export Results</Link>
+              {sessionId && (
+                <Link href={`/report/${encodeURIComponent(sessionId)}`} onClick={() => setIsOpen(false)} className="hover:underline decoration-dotted">Export Results</Link>
+              )}
             </div>
           </div>
         </div>

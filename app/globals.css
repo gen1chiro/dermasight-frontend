@@ -1,6 +1,12 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* PDF dimensions */
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
 :root {
   --background: #fafaf9;
   --foreground: #171717;
