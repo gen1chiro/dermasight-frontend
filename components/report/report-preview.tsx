@@ -44,7 +44,7 @@ export default function ReportPreview() {
             <ArrowLeft className="size-4" /> Back to results
           </Link>
           <h1 className="mt-3 text-xl font-medium">Report preview</h1>
-          <p className="mt-1 max-w-md text-sm text-stone-500">Choose “Save as PDF” in the print dialog. Use A4 paper and turn off browser headers and footers.</p>
+          <p className="mt-1 max-w-md text-sm text-stone-500">Choose “Save as PDF” in the print dialog. Use A4 paper at 100% scale and turn off browser headers and footers.</p>
         </div>
         <Button type="button" variant="secondary" onClick={printReport} disabled={!isLoaded || !validAnalysis || printing} className="gap-2">
           <Printer className="size-4" />{printing ? "Preparing report…" : "Print / Save PDF"}
@@ -60,12 +60,14 @@ export default function ReportPreview() {
           <Button asChild><Link href="/app">Analyze a photo</Link></Button>
         </section>
       ) : (
-        <div ref={reportRef}>
-          <AnalysisReport
-            analysis={analysis!}
-            originalPhoto={typeof originalPhoto === "string" ? originalPhoto : ""}
-            description={typeof description === "string" ? description : ""}
-          />
+        <div className="overflow-x-auto print:overflow-visible">
+          <div ref={reportRef} className="mx-auto w-[210mm] bg-white p-[10mm] print:w-auto print:p-0">
+            <AnalysisReport
+              analysis={analysis!}
+              originalPhoto={typeof originalPhoto === "string" ? originalPhoto : ""}
+              description={typeof description === "string" ? description : ""}
+            />
+          </div>
         </div>
       )}
     </main>

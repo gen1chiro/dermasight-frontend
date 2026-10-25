@@ -15,13 +15,13 @@ export default function ReportPhotos({ originalPhoto, lesionROI }: ReportPhotosP
   return (
     <section className="break-inside-avoid">
       <h2 className="mb-3 text-base font-semibold">Image comparison</h2>
-      <div className="grid grid-cols-2 gap-3 sm:gap-6 print:gap-6">
+      <div className="grid grid-cols-2 gap-6">
         {[
           { label: "Original photo", src: originalPhoto, original: true },
           { label: "Segmented lesion", src: lesionROI, original: false },
         ].map(({ label, src, original }) => (
           <figure key={label} className="min-w-0">
-            <div className="flex h-52 items-center justify-center border border-stone-300 bg-stone-50 [--photo-height:192px] print:h-32 print:[--photo-height:120px]">
+            <div className="flex h-32 items-center justify-center border border-stone-300 bg-stone-50 [--photo-height:120px]">
               {src && !failed[label] ? (
                 <div
                   className="relative max-h-full w-full"
@@ -45,7 +45,7 @@ export default function ReportPhotos({ originalPhoto, lesionROI }: ReportPhotosP
                 <p className="px-3 text-center text-xs text-stone-500">{label} unavailable</p>
               )}
             </div>
-            <figcaption className="mt-2 text-sm font-medium print:mt-1 print:text-[9pt]">{label}</figcaption>
+            <figcaption className="mt-1 text-[9pt] font-medium">{label}</figcaption>
           </figure>
         ))}
       </div>
