@@ -1,6 +1,7 @@
 "use server";
 
 import { Result, QualityCheckResult } from '@/lib/types';
+import { apiAuthHeaders } from '@/lib/api-auth';
 
 export async function checkQuality(file: File): Promise<Result<QualityCheckResult>> {
     const formData = new FormData();
@@ -9,6 +10,7 @@ export async function checkQuality(file: File): Promise<Result<QualityCheckResul
     try {
         const res = await fetch(`${process.env.BACKEND_API_URL}/api/v1/check-quality`, {
             method: "POST",
+            headers: apiAuthHeaders(),
             body: formData
         });
 

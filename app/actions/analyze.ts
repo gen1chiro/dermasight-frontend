@@ -2,6 +2,7 @@
 
 import { Result, AnalysisResult } from '@/lib/types';
 import { uploadFormSchema } from "@/lib/schemas/image";
+import { apiAuthHeaders } from '@/lib/api-auth';
 
 export async function analyze(formData: FormData): Promise<Result<AnalysisResult>> {
     const parsed = uploadFormSchema.safeParse({
@@ -20,6 +21,7 @@ export async function analyze(formData: FormData): Promise<Result<AnalysisResult
         // fetch() will set multipart/form-data
         const res = await fetch(`${process.env.BACKEND_API_URL}/api/v1/analyze`, {
             method: "POST",
+            headers: apiAuthHeaders(),
             body: imgFormData
         });
 

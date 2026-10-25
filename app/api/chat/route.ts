@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { chatRequestSchema } from "@/lib/schemas/chat";
+import { apiAuthHeaders } from "@/lib/api-auth";
 
 export async function POST(request: NextRequest) {
     const body = await request.json();
@@ -16,7 +17,10 @@ export async function POST(request: NextRequest) {
         `${process.env.BACKEND_API_URL}/api/v1/chat`,
         {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { 
+                ...apiAuthHeaders(),
+                "Content-Type": "application/json" 
+            },
             body: JSON.stringify(parsed.data),
         }
     );
