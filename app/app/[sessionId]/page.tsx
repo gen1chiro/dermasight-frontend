@@ -12,6 +12,7 @@ import { useDescription } from "@/hooks/use-description";
 import { useChat } from "@/hooks/use-chat";
 import type { AnalysisResult } from "@/lib/types";
 import { originalPhotoKey } from "@/lib/original-photo-storage";
+import Link from "next/link";
 
 const Page = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -42,12 +43,24 @@ const Page = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages.length]);
 
+  if (!isLoaded) return <LogoLoader />;
+
+  if (!analysis) {
+    return (
+      <div className="h-full w-11/12 max-w-2xl flex items-center justify-center">
+        <div className="w-full bg-stone-100 border border-stone-300 rounded-sm p-3 shadow-[0_2px_4px_0_rgba(0,0,0,0.10)_inset] ">
+          <h1 className="text-3xl md:text-4xl font-serif">Session Has Been Deleted</h1>
+          <p className="text-sm md:text-base">For your privacy, your photo is only stored in your browser for the duration of your session. Since it’s no longer available, please upload a new photo to start a <Link href="/app" className="underline hover:font-medium">new analysis.</Link></p>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="w-11/12 max-w-4xl h-full flex flex-col 2xl:mt-6 mt-20 gap-4">
+    <div className="w-11/12 max-w-4xl h-full flex flex-col mt-14 2xl:mt-4 gap-4">
       <div className="w-full flex flex-col gap-6 flex-1 mb-18">
         <Results
           classification={analysis?.label || "Unknown"}
-          riskLevel="Low"
           confidenceScore={(analysis?.confidence || 0.0) * 100.0}
           processingTime={analysis?.processing_ms || 0.0}
           lesionROI={analysis?.roi_b64 || ""}

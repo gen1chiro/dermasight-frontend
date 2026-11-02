@@ -37,7 +37,7 @@ export default function ReportPreview() {
   };
 
   return (
-    <main className="min-h-dvh bg-stone-100 px-4 py-6 font-sans text-stone-700 sm:py-8 print:min-h-0 print:bg-white print:p-0">
+    <main className="min-h-dvh app-gradient px-4 py-6 font-sans text-stone-700 sm:py-8 print:min-h-0 print:bg-white print:p-0">
       <div className="mx-auto mb-6 flex max-w-[210mm] flex-wrap items-start justify-between gap-4 print:hidden">
         <div>
           <Link href={`/app/${encodeURIComponent(sessionId)}`} className="inline-flex items-center gap-1 text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">

@@ -16,7 +16,7 @@ const ConsentModal = ({ onChoose }: ConsentModalProps) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div role="dialog" aria-modal="true" className="w-full max-w-xl max-h-[90dvh] rounded-sm bg-white py-2 px-3 flex flex-col gap-2">
+      <div role="dialog" aria-modal="true" className="w-full max-w-2xl max-h-[90dvh] rounded-sm bg-white py-2 px-3 flex flex-col gap-2">
         <h1 className="text-lg font-medium">{ consentData.title }</h1>
         <p className="text-base mb-2">
           Please read the following carefully before deciding to take part.

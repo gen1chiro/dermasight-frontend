@@ -18,7 +18,6 @@ const photos = [
 
 type ResultsProps = {
   classification: string;
-  riskLevel: string;
   confidenceScore: number;
   processingTime: number;
   lesionROI: string;
@@ -27,31 +26,31 @@ type ResultsProps = {
   descriptionLoading?: boolean;
 }
 
-const Results = ({ classification, riskLevel, confidenceScore, ...props }: ResultsProps) => {
+const Results = ({ classification, confidenceScore, ...props }: ResultsProps) => {
   const [activePhoto, setActivePhoto] = useState(0);
   const [originalAspectRatio, setOriginalAspectRatio] = useState<string | null>(null);
 
   return (
     <>
-      <div className={'relative w-full flex rounded-md flex-col gap-6'}>
-        <div className={'w-full flex flex-col gap-3'}>
-          <div className={'flex gap-1'}>
-            {photos.map((photo, index) => (
-              <Button
-                key={photo.label}
-                variant="ghost"
-                type="button"
-                className={activePhoto === index ? "bg-gray-400/20 text-blue-500" : undefined}
-                onClick={() => setActivePhoto(index)}
-              >
-                {photo.label}
-              </Button>
-            ))}
-          </div>
+      <div className='relative w-full flex rounded-md flex-col gap-4'>
+        <div className='w-full flex flex-col items-start gap-3'>
           <div
             className="relative w-full overflow-hidden bg-stone-600 text-white rounded-md"
             style={{ aspectRatio: originalAspectRatio ?? "16 / 9" }}
           >
+            <div className='absolute top-2 left-2 flex gap-1 bg-stone-100 border border-stone-200 p-1 rounded-sm shadow-[0_2px_4px_0_rgba(0,0,0,0.10)_inset] z-10'>
+              {photos.map((photo, index) => (
+                <Button
+                  key={photo.label}
+                  variant={activePhoto === index ? "secondary" : "ghost"}
+                  type="button"
+                  onClick={() => setActivePhoto(index)}
+                  size='sm'
+                >
+                  {photo.label}
+                </Button>
+              ))}
+            </div>
             <div
               className="absolute inset-0 flex transition-transform duration-300 ease-in-out motion-reduce:transition-none"
               style={{ transform: `translateX(-${activePhoto * 100}%)` }}
@@ -100,24 +99,17 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
           </div>
         </div>
 
-        {/*Divider*/}
-        <div className={'w-full h-0.5 bg-gray-300/20'}/>
-
-        <div className="flex flex-col sm:flex-row items-start justify-between w-full gap-2 sm:gap-0">
+        <div className="flex flex-col items-start justify-start w-full gap-4 bg-stone-100 p-3 rounded-md border border-stone-200 shadow-[0_2px_4px_0_rgba(0,0,0,0.10)_inset]">
           <div className="flex flex-col items-start">
-            <p className="font-mono text-xs text-stone-500">Predicted Class</p>
-            <h1 className="text-2xl">{ formatClassification(classification) }</h1>
+            <p className="font-mono text-xs md:text-sm text-stone-500">Predicted Class</p>
+            <h1 className="text-2xl md:text-3xl">{ formatClassification(classification) }</h1>
           </div>
-          <div className="flex flex-col items-start">
-            <p className="font-mono text-xs text-stone-500">Risk Level</p>
-            <h1 className="text-2xl">{riskLevel}</h1>
-          </div>
-          <div className="flex flex-col items-start">
-            <p className="font-mono text-xs text-stone-500">Confidence Score</p>
-            <h1 className="text-2xl">{confidenceScore}%</h1>
+          <div className="flex flex-col items-start w-full">
+            <p className="font-mono text-xs md:text-sm text-stone-500">Model Confidence Score</p>
+            <h1 className="text-2xl md:text-3xl mb-2">{confidenceScore}%</h1>
+            <ConfidenceBar confidenceScore={confidenceScore} />
           </div>
         </div>
-        <ConfidenceBar confidenceScore={confidenceScore} />
       </div>
       <div>
         <p className="font-mono text-xs text-stone-500">Description</p>
@@ -128,7 +120,7 @@ const Results = ({ classification, riskLevel, confidenceScore, ...props }: Resul
           </div>
         )}
         {props.description && (
-          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base">
+          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base marker:text-stone-700">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{cleanMarkdown(props.description)}</ReactMarkdown>
           </div>
         )}
