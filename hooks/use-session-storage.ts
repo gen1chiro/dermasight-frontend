@@ -62,10 +62,20 @@ export function useSessionStorage<T>(key: string, defaultValue: T) {
     }
   }, [key]);
 
+  const clearSessionStorage = useCallback(() => {
+    try {
+      sessionStorage.clear();
+      window.dispatchEvent(new Event(STORAGE_EVENT));
+    } catch {
+      console.error("Failed to clear SessionStorage.");
+    }
+  }, []);
+
   return {
     value,
     setValue: setCachedValue,
     removeCachedValue,
+    clearSessionStorage,
     isLoaded,
   };
 }

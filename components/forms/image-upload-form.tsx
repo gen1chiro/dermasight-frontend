@@ -4,6 +4,7 @@ import { TriangleAlert } from "lucide-react";
 import ImageUpload from "@/components/forms/image-upload";
 import Button from "@/components/ui/button";
 import Link from "next/link";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadFormSchema, UploadFormInput } from "@/lib/schemas/image";
@@ -11,6 +12,7 @@ import Spinner from "@/components/shared/spinner";
 import { useRouter } from "next/navigation";
 import { analyze } from "@/app/actions/analyze";
 import { removeOriginalPhoto, saveOriginalPhoto } from "@/lib/original-photo-storage";
+import { useSessionStorage } from "@/hooks/use-session-storage";
 
 type ImageUploadFormProps = {
   consentAccepted: boolean;
@@ -34,11 +36,17 @@ const ImageUploadForm = ({ consentAccepted, onRequestConsent }: ImageUploadFormP
     },
   })
   const router = useRouter();
+  const { clearSessionStorage } = useSessionStorage("sessions", null);
   
   // users can only submit when the checkbox is checked
   // disabled as this ia a React hookform api issue
   // eslint-disable-next-line react-hooks/incompatible-library
   const isChecked = watch('consent')
+
+  // clear all previous session storage data when the component mounts
+  useEffect(() => {
+    clearSessionStorage();
+  }, [clearSessionStorage]);
 
   const onSubmit = async (data: UploadFormInput) => {
     if (!data.image) {
