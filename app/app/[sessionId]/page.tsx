@@ -43,11 +43,10 @@ const Page = () => {
   }, [messages.length]);
 
   return (
-    <div className="w-11/12 max-w-4xl h-full flex flex-col 2xl:mt-6 mt-20 gap-4">
+    <div className="w-11/12 max-w-4xl h-full flex flex-col mt-14 2xl:mt-4 gap-4">
       <div className="w-full flex flex-col gap-6 flex-1 mb-18">
         <Results
           classification={analysis?.label || "Unknown"}
-          riskLevel="Low"
           confidenceScore={(analysis?.confidence || 0.0) * 100.0}
           processingTime={analysis?.processing_ms || 0.0}
           lesionROI={analysis?.roi_b64 || ""}
