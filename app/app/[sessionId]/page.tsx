@@ -43,6 +43,8 @@ const Page = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages.length]);
 
+  if (!isLoaded) return <LogoLoader />;
+
   if (!analysis) {
     return (
       <div className="h-full w-11/12 max-w-2xl flex items-center justify-center">
