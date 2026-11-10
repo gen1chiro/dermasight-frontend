@@ -34,6 +34,7 @@ const FadingText = ({
   return (
     <motion.span
       {...props}
+      key={text}
       initial="hidden"
       whileInView="visible"
       viewport={viewport}
