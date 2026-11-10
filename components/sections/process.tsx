@@ -5,7 +5,15 @@ import FadingText from "@/components/ui/fading-text";
 import { processData } from "@/lib/data";
 import XmbDitherWave from "@/components/shared/xmb-dither-wave";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
+
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia("(min-width: 768px)");
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const getDesktopSnapshot = () => window.matchMedia("(min-width: 768px)").matches;
+const getServerSnapshot = () => false;
 
 const ProcessIntro = () => {
   const introRef = useRef<HTMLElement>(null);
@@ -81,6 +89,8 @@ const ProcessTile = ({ id, header, description, horizontal = false }: ProcessTil
 const Process = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getServerSnapshot);
+  const horizontal = isDesktop && !reduceMotion;
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ["start start", "end end"],
@@ -97,14 +107,14 @@ const Process = () => {
   return (
     <section className="w-full">
       <ProcessIntro />
-      <div ref={trackRef} className="relative" style={{ height: reduceMotion ? "auto" : `${processData.length * 100}dvh` }}>
-        <div className={reduceMotion ? undefined : "sticky top-0 h-dvh overflow-hidden"}>
-          <motion.div className={reduceMotion ? undefined : "flex h-full w-full"} style={{ x: reduceMotion ? 0 : x }}>
+      <div ref={trackRef} className="relative" style={{ height: horizontal ? `${processData.length * 100}dvh` : "auto" }}>
+        <div className={horizontal ? "sticky top-0 h-dvh overflow-hidden" : undefined}>
+          <motion.div className={horizontal ? "flex h-full w-full" : undefined} style={{ x: horizontal ? x : 0 }}>
             {processData.map((step) => (
-              <ProcessTile key={step.id} {...step} horizontal={!reduceMotion}  />
+              <ProcessTile key={step.id} {...step} horizontal={horizontal} />
             ))}
           </motion.div>
-          {!reduceMotion && (
+          {horizontal && (
             <div className="pointer-events-none absolute top-2 left-0 z-20 w-full">
               <div className="relative h-1 w-full rounded-full md:h-1.5">
                 <motion.div
