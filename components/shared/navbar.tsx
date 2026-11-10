@@ -6,6 +6,7 @@ import Button from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 
 type NavbarProps = {
   variation: "landing" | "app";
@@ -13,7 +14,22 @@ type NavbarProps = {
 
 const Navbar = ({ variation }: NavbarProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const { scrollY } = useScroll();
+  const reduceMotion = useReducedMotion();
   const { sessionId } = useParams<{ sessionId?: string }>();
+
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const previous = scrollY.getPrevious() ?? current;
+    if (current !== previous) setIsHidden(current > 80 && current > previous);
+  });
+
+  const hidden = isHidden && !isOpen;
+  const navMotion = {
+    initial: false as const,
+    animate: { y: hidden ? "-150%" : "0%", opacity: hidden ? 0 : 1 },
+    transition: { duration: reduceMotion ? 0 : 0.25 },
+  };
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 640px)");
@@ -26,7 +42,7 @@ const Navbar = ({ variation }: NavbarProps) => {
 
   return variation === 'landing'
     ? (
-      <nav className="fixed top-5 left-1/2 -translate-x-1/2 w-11/12 max-w-3xl flex flex-col rounded-lg bg-glass-black z-100">
+      <motion.nav {...navMotion} className="fixed top-5 left-1/2 -translate-x-1/2 w-11/12 max-w-3xl flex flex-col rounded-lg bg-glass-black z-100">
         <div className="flex items-center justify-between px-4 py-2">
           <Link href="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
             <DermasightLogo />
@@ -65,9 +81,9 @@ const Navbar = ({ variation }: NavbarProps) => {
             </div>
           </div>
         </div>
-      </nav>
+      </motion.nav>
     ) : (
-      <nav className={`fixed top-3 left-4 ${isOpen ? 'w-xs' : 'w-1/4 '} max-w-xs flex flex-col rounded-lg bg-glass-black px-3 py-1 transition-[width] z-100`}>
+      <motion.nav {...navMotion} className={`fixed top-3 left-4 ${isOpen ? 'w-xs' : 'w-1/4 '} max-w-xs flex flex-col rounded-lg bg-glass-black px-3 py-1 transition-[width] z-100`}>
         <div className="w-full flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 h-7" onClick={() => setIsOpen(false)}>
             <DermasightLogo />
@@ -97,7 +113,7 @@ const Navbar = ({ variation }: NavbarProps) => {
             </div>
           </div>
         </div>
-      </nav>
+      </motion.nav>
     );
 };
 

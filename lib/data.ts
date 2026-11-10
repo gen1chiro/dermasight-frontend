@@ -4,24 +4,28 @@ export const processData = [
   {
     id: 1,
     header: "Upload Image",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+    description:
+      "Capture or upload a clear image of your skin lesion using your smartphone or device."
   },
   {
     id: 2,
     header: "Segment",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+    description:
+      "Our deep learning model identifies and isolates the skin lesion from the surrounding skin."
   },
   {
     id: 3,
     header: "Classify",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
+    description:
+      "The system analyzes the segmented lesion and predicts its skin condition using a trained classification model."
   },
   {
     id: 4,
     header: "Present",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor"
-  },
-]
+    description:
+      "View your classification result, confidence score, and AI-generated descriptive insights about the identified skin condition."
+  }
+];
 
 export const performanceData = [
   {
