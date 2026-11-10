@@ -1,11 +1,24 @@
+"use client";
+
 import FooterLogo from "@/components/shared/footer/footer-logo";
 import FooterNav from "@/components/shared/footer/footer-nav";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const revealRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(revealRef, { once: true, amount: 0.75 });
+  const reduceMotion = useReducedMotion();
 
   return (
-    <footer className="w-11/12 max-w-7xl h-80 flex flex-col justify-between rounded-t-3xl bg-white relative font-sans text-stone-700 px-4 sm:px-8 pt-6 pb-4 z-10">
+    <div ref={revealRef} className="flex w-full justify-center overflow-hidden">
+    <motion.footer
+      initial={{ y: "100%" }}
+      animate={{ y: inView || reduceMotion ? "0%" : "100%" }}
+      transition={{ duration: reduceMotion ? 0 : 0.7 }}
+      className="w-11/12 max-w-7xl h-80 flex flex-col justify-between rounded-t-3xl bg-white relative font-sans text-stone-700 px-4 sm:px-8 pt-6 pb-4 z-10"
+    >
       <FooterLogo />
       <div className="w-full flex flex-col sm:flex-row items-start justify-between gap-6">
         <div>
@@ -18,7 +31,8 @@ const Footer = () => {
         <p>©{year} Dermasight</p>
         <p>An Undergraduate Thesis Project · University of St. La Salle - Bacolod</p>
       </div>
-    </footer>
+    </motion.footer>
+    </div>
   );
 };
 

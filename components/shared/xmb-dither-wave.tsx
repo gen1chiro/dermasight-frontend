@@ -7,6 +7,8 @@ export type XmbDitherWaveProps = {
   /** Base and highlight colors, in #RGB or #RRGGBB format. */
   color?: string;
   gradientColor?: string;
+  /** Clockwise angle in degrees: 0 is horizontal, 45 diagonal, 90 vertical. */
+  orientation?: number;
   /** Animation speed multiplier; 0 renders a still wave. */
   speed?: number;
   /** Vertical wave height and ribbon thickness multipliers. */
@@ -38,6 +40,7 @@ const parseHex = (value: string, fallback: string) => {
 const XmbDitherWave = ({
   color = "#60A5FA",
   gradientColor = "#4378D8",
+  orientation = 0,
   speed = 1,
   amplitude = 1,
   thickness = 1,
@@ -65,6 +68,7 @@ const XmbDitherWave = ({
     const levels = Math.round(bounded(ditherLevels, 2, 16, 4));
     const alphaScale = bounded(opacity, 0, 1, 180 / 255);
     const frameRate = bounded(fps, 1, 60, 24);
+    const angle = (Number.isFinite(orientation) ? orientation % 360 : 0) * Math.PI / 180;
 
     // Ordered dithering controls opacity on a grid of separated circular dots.
     const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -78,6 +82,10 @@ const XmbDitherWave = ({
 
     const draw = () => {
       context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      context.save();
+      context.translate(canvas.clientWidth / 2, canvas.clientHeight / 2);
+      context.rotate(angle);
+      context.translate(-width * cellSize / 2, -height * cellSize / 2);
       for (let x = 0; x < width; x++) {
         const u = x / width;
         const spread = 0.65 + 0.35 * Math.pow(Math.abs(u - 0.42) * 1.7, 1.2);
@@ -109,6 +117,7 @@ const XmbDitherWave = ({
           context.fill();
         }
       }
+      context.restore();
     };
 
     const tick = (now: number) => {
@@ -131,8 +140,11 @@ const XmbDitherWave = ({
       canvas.width = Math.max(1, Math.ceil(canvas.clientWidth * ratio));
       canvas.height = Math.max(1, Math.ceil(canvas.clientHeight * ratio));
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      width = Math.ceil(canvas.clientWidth / cellSize);
-      height = Math.ceil(canvas.clientHeight / cellSize);
+      // Cover the canvas at any angle without stretching the circular dots.
+      const cosine = Math.abs(Math.cos(angle));
+      const sine = Math.abs(Math.sin(angle));
+      width = Math.ceil((canvas.clientWidth * cosine + canvas.clientHeight * sine) / cellSize);
+      height = Math.ceil((canvas.clientWidth * sine + canvas.clientHeight * cosine) / cellSize);
       draw();
     });
     const observer = new IntersectionObserver(([entry]) => {
@@ -151,7 +163,7 @@ const XmbDitherWave = ({
       preference.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [color, gradientColor, speed, amplitude, thickness, waveCount, pixelSize, ditherLevels, opacity, fps]);
+  }, [color, gradientColor, orientation, speed, amplitude, thickness, waveCount, pixelSize, ditherLevels, opacity, fps]);
 
   return (
     <canvas

@@ -29,18 +29,24 @@ export const processData = [
 
 export const performanceData = [
   {
-    id: 1,
+    id: "segmentation",
+    name: "Segmentation Model",
+    scores: [
+      { dataset: "Training", f1: 0.940 },
+      { dataset: "Validation", f1: 0.848 },
+      { dataset: "Test", f1: 0.767 },
+    ],
   },
   {
-    id: 2,
+    id: "classification",
+    name: "Classification Model",
+    scores: [
+      { dataset: "Training", f1: 0.993 },
+      { dataset: "Validation", f1: 0.834 },
+      { dataset: "Test", f1: 0.712 },
+    ],
   },
-  {
-    id: 3,
-  },
-  {
-    id: 4,
-  },
-]
+];
 
 export const featuresData = [
   {
