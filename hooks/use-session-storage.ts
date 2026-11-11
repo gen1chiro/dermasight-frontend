@@ -62,9 +62,18 @@ export function useSessionStorage<T>(key: string, defaultValue: T) {
     }
   }, [key]);
 
-  const clearSessionStorage = useCallback(() => {
+  const clearSessionStorage = useCallback((preserveKeys: string[] = []) => {
     try {
-      sessionStorage.clear();
+      if (preserveKeys.length === 0) {
+        sessionStorage.clear();
+      } else {
+        // Keep saved replacement data in place rather than clearing and rewriting it.
+        for (const storedKey of Object.keys(sessionStorage)) {
+          if (!preserveKeys.includes(storedKey)) {
+            sessionStorage.removeItem(storedKey);
+          }
+        }
+      }
       window.dispatchEvent(new Event(STORAGE_EVENT));
     } catch {
       console.error("Failed to clear SessionStorage.");

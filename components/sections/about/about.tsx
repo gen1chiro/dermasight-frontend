@@ -1,5 +1,6 @@
 import Eyebrow from "@/components/shared/eyebrow";
 import {Info} from "lucide-react";
+import FadingText from "@/components/ui/fading-text";
 
 const About = () => {
   return (
@@ -9,7 +10,7 @@ const About = () => {
         <div className="w-full flex flex-col items-start justify-start gap-2 md:flex-row md:items-end">
           <div className="flex flex-col items-start gap-1">
             <Eyebrow text="About" />
-            <h1 className="section-header">About Dermasight</h1>
+            <h1 className="section-header"><FadingText text={'About Dermasight'}/></h1>
           </div>
           <div className="flex-1 text-base xl:text-lg font-sans md:text-right">
             <p>An undergraduate thesis project applying</p>
