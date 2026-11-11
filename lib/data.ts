@@ -46,8 +46,8 @@ export const performanceData = [
     name: "Classification Model",
     scores: [
       { dataset: "Training", f1: 0.993 },
-      { dataset: "Validation", f1: 0.826 },
-      { dataset: "Test", f1: 0.873 },
+      { dataset: "Validation", f1: 0.873 },
+      { dataset: "Test", f1: 0.826 },
     ],
   },
 ];
