@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { useParams } from "next/navigation";
 import { TriangleAlert } from "lucide-react";
 import Results from "@/components/chat/results";
@@ -13,8 +13,10 @@ import { useChat } from "@/hooks/use-chat";
 import type { AnalysisResult } from "@/lib/types";
 import { originalPhotoKey } from "@/lib/original-photo-storage";
 import Link from "next/link";
+import SampleQueries from "@/components/chat/sample-queries";
 
 const Page = () => {
+  const [chatValue, setChatValue] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const params = useParams<{ sessionId: string }>();
   const { value: originalPhoto } = useSessionStorage<string | null>(
@@ -88,9 +90,10 @@ const Page = () => {
             {describeError || chatError}
           </p>
         )}
+        {!chatLoading && !describeLoading && <SampleQueries chatValue={chatValue} setChatValue={setChatValue}/>}
       </div>
       <div ref={messagesEndRef} />
-      <ChatInput onSubmit={sendMessage} onAbort={abortChat} loading={chatLoading} />
+      <ChatInput chatValue={chatValue} setChatValue={setChatValue} onSubmit={sendMessage} onAbort={abortChat} loading={chatLoading} />
     </div>
   );
 };

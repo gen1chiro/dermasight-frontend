@@ -216,3 +216,26 @@ export const consentData = {
     },
   ],
 }
+
+export const sampleQueries = [
+  {
+    id: 1,
+    label: "What does this mean?",
+    prompt: "What does this condition mean?",
+  },
+  {
+    id: 2,
+    label: "What causes this?",
+    prompt: "What causes this condition?",
+  },
+  {
+    id: 3,
+    label: "What are the typical features?",
+    prompt: "What are the typical features of this condition?",
+  },
+  {
+    id: 4,
+    label: "Should I consult a dermatologist?",
+    prompt: "Should I consult a dermatologist?",
+  }
+]

@@ -6,13 +6,14 @@ import FollowUpForm from "@/components/forms/follow-up-form";
 import FollowUpQuery from "@/components/chat/follow-up-query";
 
 type ChatInputProps = {
+  chatValue: string;
+  setChatValue: React.Dispatch<React.SetStateAction<string>>;
   onSubmit: (message: string) => void;
   onAbort: () => void;
   loading: boolean;
 };
 
-const ChatInput = ({ onSubmit, onAbort, loading }: ChatInputProps) => {
-  const [value, setValue] = useState("");
+const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: ChatInputProps) => {
   const [showFollowUpQuery, setShowFollowUpQuery] = useState(false);
   const [showFollowUpForm, setShowFollowUpForm] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -25,12 +26,12 @@ const ChatInput = ({ onSubmit, onAbort, loading }: ChatInputProps) => {
     const maxHeight = 240;
     textarea.style.height = "auto";
     textarea.style.height = `${Math.min(textarea.scrollHeight, maxHeight)}px`;
-  }, [value]);
+  }, [chatValue]);
 
   const handleSubmit = () => {
-    if (!value.trim()) return;
-    onSubmit(value)
-    setValue('');
+    if (!chatValue.trim()) return;
+    onSubmit(chatValue)
+    setChatValue('');
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -47,18 +48,18 @@ const ChatInput = ({ onSubmit, onAbort, loading }: ChatInputProps) => {
       <div className="flex flex-col items-end w-full rounded-lg p-2 bg-white border border-stone-300 shadow-[0_3px_6px_0_rgba(0,0,0,0.10)_inset]">
         <textarea
           ref={textareaRef}
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
+          value={chatValue}
+          onChange={(e) => setChatValue(e.target.value)}
           rows={1}
           onKeyDown={handleKeyDown}
           className="w-full flex-1 resize-none outline-none min-h-16 overflow-y-auto"
           placeholder="Ask DermaSight about the lesion...."
         />
         <div className="flex justify-between w-full">
-          <p className="mt-auto text-slate-400 text-sm">{value.length} / 1000</p>
+          <p className="mt-auto text-slate-400 text-sm">{chatValue.length} / 1000</p>
           <button
             onClick={loading ? onAbort : handleSubmit}
-            disabled={!value.trim() && !loading}
+            disabled={!chatValue.trim() && !loading}
             className={`rounded-full bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white shadow-inner-white transition-colors duration-200 ${loading ? 'p-2' :  'p-1'}`}
           >
             {loading ? <SquareIcon className="h-3 w-3 fill-white" /> : <ArrowUp className="h-5 w-5"/>}
