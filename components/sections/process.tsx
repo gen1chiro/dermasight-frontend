@@ -5,7 +5,7 @@ import FadingText from "@/components/ui/fading-text";
 import { processData } from "@/lib/data";
 import XmbDitherWave from "@/components/shared/xmb-dither-wave";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 
 const subscribeDesktop = (onChange: () => void) => {
   const query = window.matchMedia("(min-width: 768px)");
@@ -58,16 +58,53 @@ type ProcessTileProps = {
   id: number;
   header: string;
   description: string;
+  videoSrc: string;
   horizontal?: boolean;
 };
 
-const ProcessTile = ({ id, header, description, horizontal = false }: ProcessTileProps) => (
+const ProcessTile = ({ id, header, description, videoSrc, horizontal = false }: ProcessTileProps) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let visible = false;
+    const syncPlayback = () => {
+      if (visible && !document.hidden) {
+        // Attach the source only on first view to avoid four eager downloads.
+        if (!video.getAttribute("src")) video.src = videoSrc;
+        video.muted = true;
+        void video.play().catch(() => {
+          // Browsers may block autoplay; retry when the tile becomes visible again.
+        });
+      } else {
+        video.pause();
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
+  }, [videoSrc]);
+
+  return (
   <section
     className={horizontal
       ? "flex h-dvh w-full shrink-0 items-center justify-center overflow-y-auto py-10"
       : "flex min-h-dvh w-full items-center justify-center py-16"}
   >
-    <div className="w-section grid items-center gap-10 md:grid-cols-2 md:gap-16 lg:gap-24">
+    <div className="mx-auto grid w-[94%] max-w-[1600px] items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 lg:gap-16">
       <div className={`flex flex-col items-start gap-5 md:col-start-1 md:row-start-1`}>
         <h3 id={`process-step-${id}`} className="font-serif text-4xl text-balance lg:text-6xl">
           <FadingText text={`[${id}] ${header}`} />
@@ -76,15 +113,23 @@ const ProcessTile = ({ id, header, description, horizontal = false }: ProcessTil
           {description}
         </p>
       </div>
-      <div
-        role="img"
-        className={`flex aspect-square w-full ${horizontal ? "max-w-[32dvh] md:max-w-[60dvh]" : "max-w-[70dvh]"} items-center justify-center justify-self-center rounded-xl bg-stone-100 text-sm text-stone-500 md:col-start-2 md:row-start-1`}
-      >
-        Video placeholder
-      </div>
+      <video
+        ref={videoRef}
+        aria-label={`${header} demonstration`}
+        className="pointer-events-none aspect-video w-full justify-self-center rounded-xl bg-stone-100 object-cover md:col-start-2 md:row-start-1"
+        loop
+        muted
+        playsInline
+        preload="none"
+        controls={false}
+        controlsList="nofullscreen nodownload noremoteplayback"
+        disablePictureInPicture
+        disableRemotePlayback
+      />
     </div>
   </section>
-);
+  );
+};
 
 const Process = () => {
   const trackRef = useRef<HTMLDivElement>(null);

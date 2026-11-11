@@ -3,24 +3,28 @@ import { FieldName } from "@/lib/schemas/follow-up";
 export const processData = [
   {
     id: 1,
+    videoSrc: "/videos/step1.webm",
     header: "Upload Image",
     description:
       "Capture or upload a clear image of your skin lesion using your smartphone or device."
   },
   {
     id: 2,
+    videoSrc: "/videos/step2.webm",
     header: "Segment",
     description:
       "Our deep learning model identifies and isolates the skin lesion from the surrounding skin."
   },
   {
     id: 3,
+    videoSrc: "/videos/step3.webm",
     header: "Classify",
     description:
       "The system analyzes the segmented lesion and predicts its skin condition using a trained classification model."
   },
   {
     id: 4,
+    videoSrc: "/videos/step4.webm",
     header: "Present",
     description:
       "View your classification result, confidence score, and AI-generated descriptive insights about the identified skin condition."
@@ -42,8 +46,8 @@ export const performanceData = [
     name: "Classification Model",
     scores: [
       { dataset: "Training", f1: 0.993 },
-      { dataset: "Validation", f1: 0.834 },
-      { dataset: "Test", f1: 0.712 },
+      { dataset: "Validation", f1: 0.826 },
+      { dataset: "Test", f1: 0.873 },
     ],
   },
 ];
