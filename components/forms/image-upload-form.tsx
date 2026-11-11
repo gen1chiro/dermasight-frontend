@@ -4,14 +4,13 @@ import { TriangleAlert } from "lucide-react";
 import ImageUpload from "@/components/forms/image-upload";
 import Button from "@/components/ui/button";
 import Link from "next/link";
-import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadFormSchema, UploadFormInput } from "@/lib/schemas/image";
 import Spinner from "@/components/shared/spinner";
 import { useRouter } from "next/navigation";
 import { analyze } from "@/app/actions/analyze";
-import { removeOriginalPhoto, saveOriginalPhoto } from "@/lib/original-photo-storage";
+import { originalPhotoKey, removeOriginalPhoto, saveOriginalPhoto } from "@/lib/original-photo-storage";
 import { useSessionStorage } from "@/hooks/use-session-storage";
 
 type ImageUploadFormProps = {
@@ -43,11 +42,6 @@ const ImageUploadForm = ({ consentAccepted, onRequestConsent }: ImageUploadFormP
   // eslint-disable-next-line react-hooks/incompatible-library
   const isChecked = watch('consent')
 
-  // clear all previous session storage data when the component mounts
-  useEffect(() => {
-    clearSessionStorage();
-  }, [clearSessionStorage]);
-
   const onSubmit = async (data: UploadFormInput) => {
     if (!data.image) {
       return;
@@ -74,6 +68,13 @@ const ImageUploadForm = ({ consentAccepted, onRequestConsent }: ImageUploadFormP
       setError("root.serverError", { message: "Could not save this session in the browser. Try a smaller photo or free up browser storage." });
       return;
     }
+
+    // Retire previous sessions only after the replacement is safely stored.
+    // Opening the upload form or a failed submission must preserve results/chat.
+    clearSessionStorage([
+      `dermasight-analysis-${sessionId}`,
+      originalPhotoKey(sessionId),
+    ]);
 
     router.push(`/app/${sessionId}`);
   }
