@@ -80,6 +80,15 @@ const ImageUploadForm = ({ consentAccepted, onRequestConsent }: ImageUploadFormP
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full flex flex-col items-start gap-6">
+      {isSubmitting && (
+        <div
+          className="pointer-events-none fixed inset-0 z-50 isolate h-dvh w-screen overflow-hidden"
+        >
+          <div
+            className="absolute inset-0 animate-pulse inset-shadow-[0_0_48px_8px] inset-shadow-blue-600 [animation-duration:1.5s] motion-reduce:animate-none"
+          />
+        </div>
+      )}
       <ImageUpload
         setValue={setValue}
         error={errors.image?.message}
