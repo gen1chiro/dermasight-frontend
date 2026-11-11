@@ -86,7 +86,7 @@ export const featuresData = [
 export const exampleImages = [
   {
     id: 1,
-    src: '/images/image-1.png',
+    src: '/images/image-1.webp',
     label: 'Lesion example 1'
   },
   {
@@ -96,7 +96,7 @@ export const exampleImages = [
   },
   {
     id: 3,
-    src: '/images/image-3.png',
+    src: '/images/image-3.jpg',
     label: 'Lesion example 3'
   },
   {

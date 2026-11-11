@@ -106,7 +106,7 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
           </div>
           <div className="flex flex-col items-start w-full">
             <p className="font-mono text-xs md:text-sm text-stone-500">Model Confidence Score</p>
-            <h1 className="text-2xl md:text-3xl mb-2">{confidenceScore}%</h1>
+            <h1 className="text-2xl md:text-3xl mb-2">{confidenceScore.toFixed(2)}%</h1>
             <ConfidenceBar confidenceScore={confidenceScore} />
           </div>
         </div>

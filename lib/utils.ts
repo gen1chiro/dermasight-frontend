@@ -13,25 +13,16 @@ export const formatFileSize = (bytes?: number): string => {
 };
 
 export const labelToIndex: Record<string, number> = {
-  "acne": 0,
-  "basal-cell-carcinoma": 1,
-  "darier": 2,
-  "eczema": 3,
-  "epidermolysis-bullosa-pruriginosa": 4,
-  "hailey-hailey-disease": 5,
-  "hemangiome": 6,
-  "impetigo": 7,
-  "leishmanios": 8,
-  "lichen": 9,
-  "lupus-erythematosus-chronicus-discoides": 10,
-  "melanoma": 11,
-  "molluscum-contagiosum": 12,
-  "nevus": 13,
-  "normal-skin": 14,
-  "porokeratosis": 15,
-  "psoriasis": 16,
-  "tinea-corporis": 17,
-  "tungiasis": 18,
+    "acne": 0,
+    "basal-cell-carcinoma": 1,
+    "eczema": 2,
+    "herpes-zoster": 3,
+    "lupus-erythematosus-chronicus-discoides": 4,
+    "melanoma": 5,
+    "nevus": 6,
+    "normal-skin": 7,
+    "psoriasis": 8,
+    "tinea-corporis": 9
 };
 
 export const formatClassification = (classification: string) =>
