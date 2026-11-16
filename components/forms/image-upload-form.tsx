@@ -107,7 +107,7 @@ const ImageUploadForm = ({ consentAccepted, onRequestConsent }: ImageUploadFormP
             />
             <label htmlFor="consent" className="text-xs sm:text-sm text-stone-500 font-mono">
               I understand that Dermasight is a research prototype and its results,
-              including AI-generated recommendations, are not a substitute for
+              including AI-generated descriptions, are not a substitute for
               professional medical diagnosis.
             </label>
           </div>
