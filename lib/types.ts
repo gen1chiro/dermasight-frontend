@@ -16,6 +16,7 @@ export type QualityCheckResult = {
 export type DescriptionInput = {
     pred_idx: number;
     conf: number;
+    roi_b64: string;
 };
 
 export type ChatMessage = {
