@@ -66,7 +66,7 @@ const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: Chat
           </button>
         </div>
       </div>
-      <p className="w-full text-[8px] md:text-xs font-mono text-stone-500 px-1 text-center">This is not a medical diagnosis. Please consult a licensed dermatologist for professional evaluation.</p>
+      <p className="w-full text-[8px] md:text-sm font-mono text-stone-500 px-1 py-2 text-center font-medium">DermaSight is not a medical diagnosis. Please consult a licensed dermatologist for professional evaluation.</p>
     </div>
   );
 };
