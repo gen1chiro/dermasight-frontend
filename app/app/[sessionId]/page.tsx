@@ -60,7 +60,7 @@ const Page = () => {
 
   return (
     <div className="w-11/12 max-w-4xl h-full flex flex-col mt-14 2xl:mt-4 gap-4">
-      <div className="w-full flex flex-col gap-6 flex-1 mb-18">
+      <div className="w-full flex flex-col gap-6 flex-1 mb-18 px-2">
         <Results
           classification={analysis?.label || "Unknown"}
           confidenceScore={(analysis?.confidence || 0.0) * 100.0}
@@ -90,10 +90,13 @@ const Page = () => {
             {describeError || chatError}
           </p>
         )}
-        {!chatLoading && !describeLoading && <SampleQueries chatValue={chatValue} setChatValue={setChatValue}/>}
+
       </div>
       <div ref={messagesEndRef} />
-      <ChatInput chatValue={chatValue} setChatValue={setChatValue} onSubmit={sendMessage} onAbort={abortChat} loading={chatLoading} />
+      <div className="w-full flex flex-col items-center justify-center gap-2 sticky bottom-0">
+        <SampleQueries onSubmit={sendMessage} disabled={chatLoading || describeLoading}/>
+        <ChatInput chatValue={chatValue} setChatValue={setChatValue} onSubmit={sendMessage} onAbort={abortChat} loading={chatLoading} />
+      </div>
     </div>
   );
 };

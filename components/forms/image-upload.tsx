@@ -14,6 +14,15 @@ type ImageUploadProps = {
   onRequestConsent: () => void;
 }
 
+const canvasToFile = (canvas: HTMLCanvasElement, name: string): Promise<File | null> =>
+  new Promise((resolve) => {
+    canvas.toBlob(
+      (blob) => resolve(blob ? new File([blob], name, { type: 'image/jpeg' }) : null),
+      'image/jpeg',
+      0.99
+    );
+  });
+
 const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: ImageUploadProps) => {
   const [preview, setPreview] = useState<string | null>(null);
   const [fileInfo, setFileInfo] = useState<{ name: string; size: number } | null>(null);
@@ -24,6 +33,7 @@ const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: Ima
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
   const acceptFile = (file: File, previewUrl: string) => {
@@ -40,7 +50,7 @@ const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: Ima
     setValue('image', null);
   };
 
-  const handleFileUpload = async (file: File) => {
+  const handleFileUpload = async (file: File, qualityFile: File = file) => {
     if (!consentAccepted) return;
 
     setErrors("");
@@ -56,7 +66,7 @@ const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: Ima
 
     setQualityChecking(true);
 
-    const qualityResult = await checkQuality(file);
+    const qualityResult = await checkQuality(qualityFile);
 
     setQualityChecking(false);
 
@@ -128,31 +138,70 @@ const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: Ima
     }
   }
 
-  const capturePhoto = () => {
+  const capturePhoto = async () => {
     const video = videoRef.current;
     const canvas = canvasRef.current;
     if (!video || !canvas) return;
 
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    if (!vw || !vh) return;
+
+    const videoRect = video.getBoundingClientRect();
+    const frameRect = frameRef.current?.getBoundingClientRect();
+
+    let sx = 0;
+    let sy = 0;
+    let sw = vw;
+    let sh = vh;
+
+    if (frameRect && videoRect.width && videoRect.height) {
+      const scale = Math.max(videoRect.width / vw, videoRect.height / vh);
+      const offsetX = (videoRect.width - vw * scale) / 2;
+      const offsetY = (videoRect.height - vh * scale) / 2;
+
+      const frameX = frameRect.left - videoRect.left;
+      const frameY = frameRect.top - videoRect.top;
+
+      sx = (frameX - offsetX) / scale;
+      sy = (frameY - offsetY) / scale;
+      sw = frameRect.width / scale;
+      sh = frameRect.height / scale;
+    }
+
+    const cx = Math.max(0, sx);
+    const cy = Math.max(0, sy);
+    const cw = Math.min(sw, vw - cx);
+    const ch = Math.min(sh, vh - cy);
+
+    canvas.width = Math.round(cw);
+    canvas.height = Math.round(ch);
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    ctx.drawImage(video, 0, 0);
+    ctx.drawImage(video, cx, cy, cw, ch, 0, 0, canvas.width, canvas.height);
 
-    canvas.toBlob(
-      (blob: Blob | null) => {
-        if (!blob) return;
-        const timestamp = Date.now();
-        const file = new File([blob], `photo-${timestamp}.jpg`, { type: 'image/jpeg' });
-        stopCamera();
-        setCameraOpen(false);
-        handleFileUpload(file);
-      },
-      'image/jpeg',
-      0.95
-    );
+    const fullCanvas = document.createElement('canvas');
+    fullCanvas.width = vw;
+    fullCanvas.height = vh;
+
+    const fullCtx = fullCanvas.getContext('2d');
+    if (!fullCtx) return;
+
+    fullCtx.drawImage(video, 0, 0, vw, vh);
+
+    const timestamp = Date.now();
+    const [croppedFile, fullFrameFile] = await Promise.all([
+      canvasToFile(canvas, `photo-${timestamp}.jpg`),
+      canvasToFile(fullCanvas, `photo-quality-${timestamp}.jpg`),
+    ]);
+
+    if (!croppedFile) return;
+
+    stopCamera();
+    setCameraOpen(false);
+    handleFileUpload(croppedFile, fullFrameFile ?? croppedFile);
   }
 
   const handleCloseCamera = () => {
@@ -166,6 +215,7 @@ const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: Ima
         isOpen={cameraOpen}
         videoRef={videoRef}
         canvasRef={canvasRef}
+        frameRef={frameRef}
         onCapture={capturePhoto}
         onClose={handleCloseCamera}
       />

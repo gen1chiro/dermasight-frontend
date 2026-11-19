@@ -1,9 +1,14 @@
+import { RefObject } from "react";
 import { overlayCorners } from "@/lib/data";
 
-const CameraOverlay = () => {
+type CameraOverlayProps = {
+  frameRef?: RefObject<HTMLDivElement | null>;
+}
+
+const CameraOverlay = ({ frameRef }: CameraOverlayProps) => {
   return (
     <div className="absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
-      <div className="relative w-[84%] aspect-[1.586] max-w-lg">
+      <div ref={frameRef} className="relative w-[84%] aspect-[1.586] max-w-3xl">
         {
           overlayCorners.map((pos: string, i: number) => (
             <div

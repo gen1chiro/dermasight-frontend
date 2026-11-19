@@ -25,13 +25,15 @@ export function useDescription(
 
   const predIdx = analysis ? labelToIndex[analysis.label] : undefined;
   const confidence = analysis?.confidence;
+  const roiB64 = analysis?.roi_b64;
 
   const shouldFetch =
     isLoaded &&
     cacheLoaded &&
     description === null &&
     predIdx !== undefined &&
-    confidence !== undefined;
+    confidence !== undefined &&
+    Boolean(roiB64);
 
   const describeLoading = shouldFetch && describeError === null;
 
@@ -46,7 +48,11 @@ export function useDescription(
         const res = await fetch("/api/describe", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pred_idx: predIdx, conf: confidence }),
+          body: JSON.stringify({ 
+            pred_idx: predIdx, 
+            conf: confidence,
+            roi_b64: roiB64
+          }),
           signal: controller.signal,
         });
 
@@ -82,7 +88,7 @@ export function useDescription(
       setStreamedText("");
       setDescribeError(null);
     };
-  }, [shouldFetch, predIdx, confidence, setDescription]);
+  }, [shouldFetch, predIdx, confidence, roiB64, setDescription]);
 
   return {
     description: description ?? streamedText,

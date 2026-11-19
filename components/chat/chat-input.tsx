@@ -42,7 +42,7 @@ const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: Chat
   };
 
   return (
-    <div className="flex flex-col gap-1 w-full sticky bottom-0 pb-4 rounded-t-lg bg-[linear-gradient(180deg,transparent_0%,transparent_75%,lab(82_-4.92_-22.56)_75%,lab(82_-4.92_-22.56)_100%)]">
+    <div className="flex flex-col w-full pb-1 rounded-t-lg bg-[linear-gradient(180deg,transparent_0%,transparent_75%,lab(82_-4.92_-22.56)_75%,lab(82_-4.92_-22.56)_100%)]">
       { showFollowUpQuery && <FollowUpQuery setShowFollowUpForm={setShowFollowUpForm} setShowFollowUpQuery={setShowFollowUpQuery}/> }
       { showFollowUpForm && <FollowUpForm setShowFollowUpForm={setShowFollowUpForm}/> }
       <div className="flex flex-col items-end w-full rounded-lg p-2 bg-white border border-stone-300 shadow-[0_3px_6px_0_rgba(0,0,0,0.10)_inset]">
@@ -52,7 +52,7 @@ const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: Chat
           onChange={(e) => setChatValue(e.target.value)}
           rows={1}
           onKeyDown={handleKeyDown}
-          className="w-full flex-1 resize-none outline-none min-h-16 overflow-y-auto"
+          className="w-full shrink-0 resize-none outline-none min-h-16 overflow-y-auto"
           placeholder="Ask DermaSight about the lesion...."
         />
         <div className="flex justify-between w-full">
@@ -66,6 +66,7 @@ const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: Chat
           </button>
         </div>
       </div>
+      <p className="w-full text-[8px] md:text-xs font-mono text-stone-500 px-1 text-center">This is not a medical diagnosis. Please consult a licensed dermatologist for professional evaluation.</p>
     </div>
   );
 };

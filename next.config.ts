@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   // ngrok used to test on mobile as navigator.mediaDevices.getUserMedia() on unsecure networks
   allowedDevOrigins: [
     '192.168.1.13',
+    '192.168.1.28',
     '*.ngrok-free.dev'
   ],
   experimental: {

@@ -178,45 +178,33 @@ export const overlayCorners = [
 ]
 
 export const consentData = {
-  title: "Research Participation Consent",
+  title: "MEDICAL DISCLAIMER",
   intro:
-    "Please read the following carefully before deciding to take part. You may ask the researchers about anything that is unclear.",
+    "Please read this medical disclaimer carefully before using DermaSight.",
   sections: [
     {
-      heading: "About the study",
-      body: "We are 4th-year BS Computer Science students at the University of St. La Salle – Bacolod (College of Computing Studies). Our study, DermaSight, is a web app that uses deep learning to analyze skin lesion images and a Large Language Model (LLM) to generate descriptive information about the predicted condition.",
+      heading: "Nature of the Tool",
+      body: "DermaSight is an assistive screening tool that combines computer vision and large language models to segment, classify, and describe skin lesions. It is not a medical device for diagnosis, and it is not a substitute for professional medical diagnosis, examination, or treatment by a licensed dermatologist or other qualified healthcare provider.",
     },
     {
-      heading: "Who can take part",
-      body: "You must be 18 or older, willing to use DermaSight and answer a short survey, and able to give informed consent.",
+      heading: "How Outputs Are Generated",
+      body: "The system segments the lesion from the submitted image and classifies it. The language model then produces an objective, descriptive summary of the lesion according to the classification result. A minimum model confidence threshold must be met before any result is displayed. If the threshold is not met, the system will not provide a prediction or a description, and the user is advised to retake the image or consult a licensed dermatologist. DermaSight does not provide diagnoses, treatment recommendations, medication suggestions, or home remedies. Every output includes a recommendation to consult a licensed dermatologist.",
     },
     {
-      heading: "What you will do",
-      body: "Use the DermaSight system, then complete a survey about your experience: how accurate the results seem, how useful the descriptions are, and how easy the system is to use. The survey takes about 10 to 20 minutes. We may ask a few follow-up questions to clarify your answers.",
+      heading: "Restricted Classification Scope",
+      body: "Classification is limited to a predefined list of lesion classes that has been reviewed and validated by a licensed dermatologist. The system cannot identify or classify any condition outside this list. Lesions or skin conditions that fall outside the validated classes may be misclassified or assigned to the closest available class.",
     },
     {
-      heading: "Your uploaded images",
-      body: "When you use DermaSight, the images you upload are processed temporarily in memory, only to run the analysis and generate your results and descriptions. They are not saved, logged, or stored in any database or storage. Once you close the browser tab, end your session, or exit the browser, the images and related session data are automatically and permanently deleted.",
+      heading: "Safety Protocol for Suspected Malignancy",
+      body: "Users whose lesion is classified as potentially malignant, are directed to seek urgent evaluation by a licensed dermatologist. Users must not delay or forgo professional consultation because of a low-risk or reassuring result. Any lesion that is changing, bleeding, growing, or otherwise concerning should be evaluated by a dermatologist regardless of the tool's output.",
     },
     {
-      heading: "Risks and benefits",
-      body: "There are no known risks. The study is non-invasive and does not involve physical, psychological, financial, or legal risk. There is no direct benefit to you, but your feedback may help improve future AI-assisted skin assessment tools.",
+      heading: "Clinical Validation Safeguards",
+      body: "The dataset used to train and evaluate the segmentation and classification models, the list of permitted classes, and the prompt engineering of the language model are reviewed and validated by a licensed dermatologist. This validation supports appropriate content but does not guarantee the accuracy of any individual result. The system may produce false positives and false negatives.",
     },
     {
-      heading: "Your participation is voluntary",
-      body: "You may decline to answer any question, or stop and withdraw at any time without giving a reason and without any consequence. If you withdraw before data collection is complete, your data will be returned to you or destroyed.",
-    },
-    {
-      heading: "Confidentiality",
-      body: "Your responses are anonymous. Please do not write any identifying information on the survey. Data will be analyzed statistically (using SPSS), stored securely where only the researchers can access it, and shredded after the prescribed storage period.",
-    },
-    {
-      heading: "Costs",
-      body: "There is no cost to you. The study runs from August to November 2026. No compensation is given.",
-    },
-    {
-      heading: "Questions or concerns",
-      body: "Contact the researchers using the details provided. For questions about your rights as a participant, contact the CCS Research Ethics Review Board Chairperson, Dr. Mia Quidato, at mia.sobrepena@usls.edu.ph or (034) 434 6100 loc 200.",
+      heading: "Limitations",
+      body: "Performance may be affected by image quality, lighting, skin tone, lesion location, and the limits of the training data. Predictions are based on the submitted image only. Dermasight does not consider other clinically relevant factors such as medical history, family history, symptoms, how long the lesion has been present, how it has changed over time, or findings from a physical examination, including dermoscopy and biopsy. Because the system relies solely on visual features, lesions that look visually similar may be confused with one another, including lesions that are benign and lesions that are potentially malignant. Dermasight should not be used in emergencies. In an emergency, contact local emergency services immediately.",
     },
   ],
 }
