@@ -8,11 +8,12 @@ type CameraProps = {
   isOpen: boolean;
   videoRef: RefObject<HTMLVideoElement | null>;
   canvasRef: RefObject<HTMLCanvasElement | null>;
+  frameRef: RefObject<HTMLDivElement | null>;
   onCapture: () => void;
   onClose: () => void;
 }
 
-const Camera = ({ isOpen, videoRef, canvasRef, onCapture, onClose }: CameraProps) => {
+const Camera = ({ isOpen, videoRef, canvasRef, frameRef, onCapture, onClose }: CameraProps) => {
   return (
     <div className={`fixed inset-0 z-50 flex items-center justify-center bg-black w-dvw h-dvh ${isOpen ? "":  "hidden"}`}>
       <button
@@ -31,7 +32,7 @@ const Camera = ({ isOpen, videoRef, canvasRef, onCapture, onClose }: CameraProps
           muted
           className="h-full w-full object-cover"
         />
-        <CameraOverlay />
+        <CameraOverlay frameRef={frameRef} />
         <div className="absolute bottom-4 left-0 right-0 flex justify-center pointer-events-auto">
           <button
             type="button"
