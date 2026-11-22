@@ -106,7 +106,7 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
           </div>
           <div className="flex flex-col items-start w-full">
             <p className="font-mono text-xs md:text-sm text-stone-500">Model Confidence Score</p>
-            <h1 className="text-2xl md:text-3xl mb-2">{confidenceScore.toFixed(2)}%</h1>
+            <h1 className="text-2xl md:text-3xl mb-2">{(Math.floor(confidenceScore * 100) / 100).toFixed(2)}%</h1>
             <ConfidenceBar confidenceScore={confidenceScore} />
           </div>
         </div>
@@ -120,7 +120,7 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
           </div>
         )}
         {props.description && (
-          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base marker:text-stone-700">
+          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base marker:text-stone-700 [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none">
             <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{cleanMarkdown(props.description)}</ReactMarkdown>
           </div>
         )}
