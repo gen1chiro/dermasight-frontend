@@ -121,7 +121,19 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
         )}
         {props.description && (
           <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base marker:text-stone-700 [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>{cleanMarkdown(props.description)}</ReactMarkdown>
+            <ReactMarkdown 
+              remarkPlugins={[remarkGfm]} 
+              rehypePlugins={[rehypeRaw]}
+              components={{
+                a: ({ href, children }) => (
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {children}
+                  </a>
+                )
+              }}
+            >
+              {cleanMarkdown(props.description)}
+            </ReactMarkdown>
           </div>
         )}
         {props.descriptionLoading && props.description && (

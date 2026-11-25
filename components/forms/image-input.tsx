@@ -112,7 +112,7 @@ const ImageInput = ({ onFileSelect, onTakePhoto, preview, fileInfo, errors, clea
                     </>
                   : <>
                       <p className="text-base sm:text-xl">Choose an image or drag &amp; drop it here</p>
-                      <p className="font-mono text-light text-stone-400 text-xs sm:text-sm">JPEG, PNG, HEIC, and WEBP formats, upto 10MB</p>
+                      <p className="font-mono text-light text-stone-400 text-xs sm:text-sm">JPEG, PNG, HEIC, and WEBP formats, upto 3MB</p>
                     </>
                 }
                 <div className="flex gap-2 mt-3" onClick={(e) => e.stopPropagation()}>

@@ -6,12 +6,34 @@ import {exampleImages} from "@/lib/data";
 import ExampleImage from "@/components/forms/example-image";
 import {imageFileSchema} from "@/lib/schemas/image";
 import {checkQuality} from "@/app/actions/check-quality";
+import {decodeImage} from "@/lib/original-photo-storage";
+import { isHeic } from "@/lib/original-photo-storage";
 
 type ImageUploadProps = {
   setValue: (name: 'image', value: File | null) => void;
   error: string | undefined;
   consentAccepted: boolean;
   onRequestConsent: () => void;
+}
+
+async function convertHeicToJpeg(file: File): Promise<File> {
+  const bitmap = await decodeImage(file);
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Could not create an image canvas.');
+    context.drawImage(bitmap, 0, 0);
+    const filename = `${file.name.replace(/\.(heic|heif)$/i, '')}.jpg`;
+    const jpeg = await canvasToFile(canvas, filename);
+    
+    if (!jpeg) throw new Error("Could not encode the image as JPEG.");
+    return jpeg;
+  } finally {
+    bitmap.close();
+  }
 }
 
 const canvasToFile = (canvas: HTMLCanvasElement, name: string): Promise<File | null> =>
@@ -58,30 +80,49 @@ const ImageUpload = ({ setValue, error, consentAccepted, onRequestConsent }: Ima
     if (preview) URL.revokeObjectURL(preview);
 
     const result = imageFileSchema.safeParse(file);
-
     if (!result.success) {
       setErrors(result.error.issues.map((e) => e.message).join(" "));
       return;
     }
 
     setQualityChecking(true);
+    try {
+      let uploadFile = file;
+      if (isHeic(file)) {
+        try {
+          uploadFile = await convertHeicToJpeg(file);
+        } catch {
+          setErrors("Cannot convert this HEIC to JPEG.");
+          return;
+        }
 
-    const qualityResult = await checkQuality(qualityFile);
+        const jpeg = imageFileSchema.safeParse(uploadFile);
+      if (!jpeg.success) {
+          setErrors(jpeg.error.issues.map((issue) => issue.message).join(" "));
+          return;
+        }
+      }
 
-    setQualityChecking(false);
+      const qualityResult = await checkQuality(
+        qualityFile === file ? uploadFile : qualityFile
+      );
 
-    if (!qualityResult.success) {
-      setErrors(qualityResult.error);
-      return;
+      if (!qualityResult.success) {
+        setErrors(qualityResult.error);
+        return;
+      }
+
+      if (!qualityResult.data.passed) {
+        setErrors("Image is too blurry. Please use a sharper, well-lit photo.");
+        return;
+      }
+
+      acceptFile(uploadFile, URL.createObjectURL(uploadFile));
+    } catch {
+      setErrors('Could not check image quality. Please try again.');
+    } finally {
+      setQualityChecking(false);
     }
-
-    if (!qualityResult.data.passed) {
-      setErrors("Image is too blurry. Please use a sharper, well-lit photo.");
-      return;
-    }
-
-    const objectUrl = URL.createObjectURL(file);
-    acceptFile(file, objectUrl);
   }
 
   const handleExampleSelect = async (exampleImage: typeof exampleImages[number]) => {

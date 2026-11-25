@@ -14,12 +14,12 @@ export const ALLOWED_PHOTO_TYPES = [
   "image/webp",
 ];
 
-const isHeic = (file: File) =>
+export const isHeic = (file: File) =>
   file.type === "image/heic" ||
   file.type === "image/heif" ||
   /\.(heic|heif)$/i.test(file.name);
 
-async function decodeImage(file: File): Promise<ImageBitmap> {
+export async function decodeImage(file: File): Promise<ImageBitmap> {
   const opts = { imageOrientation: "from-image" } as const;
 
   try {
