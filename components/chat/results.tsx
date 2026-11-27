@@ -10,6 +10,7 @@ import rehypeRaw from "rehype-raw";
 import { cleanMarkdown } from "@/lib/utils";
 import Button from "@/components/ui/button";
 import { useState } from "react";
+import Link from "next/link";
 
 const photos = [
   { label: "Segmented Region", alt: "Segmented skin lesion" },
@@ -29,6 +30,9 @@ type ResultsProps = {
 const Results = ({ classification, confidenceScore, ...props }: ResultsProps) => {
   const [activePhoto, setActivePhoto] = useState(0);
   const [originalAspectRatio, setOriginalAspectRatio] = useState<string | null>(null);
+  const threshold = 0.87
+  const isLowConfidence = confidenceScore < threshold;
+  const confidenceScoreWhole = confidenceScore * 100.0;
 
   return (
     <>
@@ -102,12 +106,13 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
         <div className="flex flex-col items-start justify-start w-full gap-4 bg-stone-100 p-3 rounded-md border border-stone-200 shadow-[0_2px_4px_0_rgba(0,0,0,0.10)_inset]">
           <div className="flex flex-col items-start">
             <p className="font-mono text-xs md:text-sm text-stone-500">Predicted Class</p>
-            <h1 className="text-2xl md:text-3xl">{ formatClassification(classification) }</h1>
+            <h1 className="text-2xl md:text-3xl">{ isLowConfidence ? "Prediction Withheld" : formatClassification(classification) }</h1>
+            { isLowConfidence && <p className="text xs md:text-sm text-stone-500">Analysis confidence does not meet the minimum threshold of 87%</p> }
           </div>
           <div className="flex flex-col items-start w-full">
             <p className="font-mono text-xs md:text-sm text-stone-500">Model Confidence Score</p>
-            <h1 className="text-2xl md:text-3xl mb-2">{(Math.floor(confidenceScore * 100) / 100).toFixed(2)}%</h1>
-            <ConfidenceBar confidenceScore={confidenceScore} />
+            <h1 className="text-2xl md:text-3xl mb-2">{(Math.floor(confidenceScoreWhole * 100) / 100).toFixed(2)}%</h1>
+            <ConfidenceBar confidenceScore={confidenceScoreWhole} />
           </div>
         </div>
       </div>
@@ -129,6 +134,14 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
             <LogoLoader />
           </div>
         )}
+        {
+          isLowConfidence &&
+            <div className="w-full py-2 flex justify-end">
+              <Button variant="secondary" size="sm" asChild>
+                <Link href="/app">Analyze Another Image</Link>
+              </Button>
+            </div>
+        }
       </div>
     </>
   );
