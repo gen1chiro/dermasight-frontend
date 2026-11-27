@@ -13,7 +13,7 @@ type AnalysisReportProps = {
 
 export default function AnalysisReport({ analysis, originalPhoto, description }: AnalysisReportProps) {
   const confidence = Number.isFinite(analysis.confidence) && analysis.confidence >= 0 && analysis.confidence <= 1
-    ? `${(analysis.confidence * 100).toFixed(2)}%` : "Unavailable";
+    ? `${(Math.floor(analysis.confidence * 10000) / 100).toFixed(2)}%` : "Unavailable";
   const processingTime = Number.isFinite(analysis.processing_ms) && analysis.processing_ms >= 0
     ? `${(analysis.processing_ms / 1000).toFixed(3)} seconds` : "Unavailable";
 

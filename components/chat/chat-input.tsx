@@ -53,7 +53,7 @@ const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: Chat
           rows={1}
           onKeyDown={handleKeyDown}
           className="w-full shrink-0 resize-none outline-none min-h-16 overflow-y-auto"
-          placeholder="Ask DermaSight about the lesion...."
+          placeholder="Ask Dermasight about the lesion...."
         />
         <div className="flex justify-between w-full">
           <p className="mt-auto text-slate-400 text-sm">{chatValue.length} / 1000</p>
@@ -66,7 +66,7 @@ const ChatInput = ({ chatValue, setChatValue, onSubmit, onAbort, loading }: Chat
           </button>
         </div>
       </div>
-      <p className="w-full text-[8px] md:text-xs font-mono text-stone-500 px-1 text-center">This is not a medical diagnosis. Please consult a licensed dermatologist for professional evaluation.</p>
+      <p className="w-full text-[8px] md:text-sm text-stone-500 px-1  text-center font-medium">Dermasight is not a medical diagnosis. Please consult a licensed dermatologist for professional evaluation.</p>
     </div>
   );
 };
