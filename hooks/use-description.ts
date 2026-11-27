@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useSessionStorage } from "@/hooks/use-session-storage";
 import { labelToIndex, consumeEventStream } from "@/lib/utils";
 import type { AnalysisResult } from "@/lib/types";
+import { CONFIDENCE_THRESHOLD } from "@/lib/constants";
 
 export function useDescription(
   sessionId: string,
@@ -33,6 +34,7 @@ export function useDescription(
     description === null &&
     predIdx !== undefined &&
     confidence !== undefined &&
+    confidence >= CONFIDENCE_THRESHOLD &&
     Boolean(roiB64);
 
   const describeLoading = shouldFetch && describeError === null;

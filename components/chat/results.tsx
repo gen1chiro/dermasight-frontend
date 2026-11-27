@@ -11,6 +11,7 @@ import { cleanMarkdown } from "@/lib/utils";
 import Button from "@/components/ui/button";
 import { useState } from "react";
 import Link from "next/link";
+import { CONFIDENCE_THRESHOLD } from "@/lib/constants";
 
 const photos = [
   { label: "Segmented Region", alt: "Segmented skin lesion" },
@@ -30,8 +31,7 @@ type ResultsProps = {
 const Results = ({ classification, confidenceScore, ...props }: ResultsProps) => {
   const [activePhoto, setActivePhoto] = useState(0);
   const [originalAspectRatio, setOriginalAspectRatio] = useState<string | null>(null);
-  const threshold = 0.87
-  const isLowConfidence = confidenceScore < threshold;
+  const isLowConfidence = confidenceScore < CONFIDENCE_THRESHOLD;
   const confidenceScoreWhole = confidenceScore * 100.0;
 
   return (
@@ -107,7 +107,7 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
           <div className="flex flex-col items-start">
             <p className="font-mono text-xs md:text-sm text-stone-500">Predicted Class</p>
             <h1 className="text-2xl md:text-3xl">{ isLowConfidence ? "Prediction Withheld" : formatClassification(classification) }</h1>
-            { isLowConfidence && <p className="text xs md:text-sm text-stone-500">Analysis confidence does not meet the minimum threshold of 87%</p> }
+            { isLowConfidence && <p className="text xs md:text-sm text-stone-500">Analysis confidence does not meet the predefined threshold.</p> }
           </div>
           <div className="flex flex-col items-start w-full">
             <p className="font-mono text-xs md:text-sm text-stone-500">Model Confidence Score</p>
@@ -116,45 +116,54 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
           </div>
         </div>
       </div>
-      <div>
-        <p className="font-mono text-xs text-stone-500">Description</p>
-        {props.descriptionLoading && !props.description && (
-          <div className="flex items-center gap-3 mt-2">
-            <LogoLoader />
-            <p className="text-xs text-stone-500 animate-pulse">Generating description</p>
-          </div>
-        )}
-        {props.description && (
-          <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base marker:text-stone-700 [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none">
-            <ReactMarkdown 
-              remarkPlugins={[remarkGfm]} 
-              rehypePlugins={[rehypeRaw]}
-              components={{
-                a: ({ href, children }) => (
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {children}
-                  </a>
-                )
-              }}
-            >
-              {cleanMarkdown(props.description)}
-            </ReactMarkdown>
-          </div>
-        )}
-        {props.descriptionLoading && props.description && (
-          <div className="flex items-center gap-3 mt-2">
-            <LogoLoader />
-          </div>
-        )}
-        {
-          isLowConfidence &&
-            <div className="w-full py-2 flex justify-end">
-              <Button variant="secondary" size="sm" asChild>
-                <Link href="/app">Analyze Another Image</Link>
-              </Button>
+      {isLowConfidence ? (
+        <p className="text-xs text-stone-700 md:text-sm">
+          The AI analyzed the image, but its confidence was below the 87% threshold. 
+          The app withheld the predicted condition and skipped the description. 
+          A low confidence score does not tell you whether the skin concern is serious. 
+          Please have your image assessed by a board-certified dermatologist.
+        </p>
+        ):(
+        <div>
+          <p className="font-mono text-xs text-stone-500">Description</p>
+          {props.descriptionLoading && !props.description && (
+            <div className="flex items-center gap-3 mt-2">
+              <LogoLoader />
+              <p className="text-xs text-stone-500 animate-pulse">Generating description</p>
             </div>
-        }
-      </div>
+          )}
+          {props.description && (
+            <div className="prose prose-sm prose-stone max-w-none mt-2 font-sans text-sm sm:text-base marker:text-stone-700 [&_blockquote_p:first-of-type]:before:content-none [&_blockquote_p:last-of-type]:after:content-none">
+              <ReactMarkdown 
+                remarkPlugins={[remarkGfm]} 
+                rehypePlugins={[rehypeRaw]}
+                components={{
+                  a: ({ href, children }) => (
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      {children}
+                    </a>
+                  )
+                }}
+              >
+                {cleanMarkdown(props.description)}
+              </ReactMarkdown>
+            </div>
+          )}
+          {props.descriptionLoading && props.description && (
+            <div className="flex items-center gap-3 mt-2">
+              <LogoLoader />
+            </div>
+          )}
+        </div>
+      )}
+      {
+        isLowConfidence &&
+          <div className="w-full py-2 flex justify-end">
+            <Button variant="secondary" size="sm" asChild>
+              <Link href="/app">Analyze Another Image</Link>
+            </Button>
+          </div>
+      }
     </>
   );
 };
