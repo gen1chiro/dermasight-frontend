@@ -118,10 +118,10 @@ const Results = ({ classification, confidenceScore, ...props }: ResultsProps) =>
       </div>
       {isLowConfidence ? (
         <p className="text-xs text-stone-700 md:text-sm">
-          The AI analyzed the image, but its confidence was below the 87% threshold. 
+          The AI analyzed the image, but its confidence was below the threshold to accept the prediction. 
           The app withheld the predicted condition and skipped the description. 
           A low confidence score does not tell you whether the skin concern is serious. 
-          Please have your image assessed by a board-certified dermatologist.
+          Please have your skin lesion assessed by a board-certified dermatologist.
         </p>
         ):(
         <div>
