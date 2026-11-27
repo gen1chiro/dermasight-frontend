@@ -50,7 +50,7 @@ const Page = () => {
   if (!analysis) {
     return (
       <div className="h-full w-11/12 max-w-2xl flex items-center justify-center">
-        <div className="w-full bg-stone-100 border border-stone-300 rounded-sm p-3 shadow-[0_2px_4px_0_rgba(0,0,0,0.10)_inset] ">
+        <div className="w-full bg-stone-100 border border-stone-300 rounded-sm p-3 shadow-[0_2px_4px_0_rgba(0,0,0,0.10)_inset]">
           <h1 className="text-3xl md:text-4xl font-serif">Session Has Been Deleted</h1>
           <p className="text-sm md:text-base">For your privacy, your photo is only stored in your browser for the duration of your session. Since it’s no longer available, please upload a new photo to start a <Link href="/app" className="underline hover:font-medium">new analysis.</Link></p>
         </div>
@@ -63,7 +63,7 @@ const Page = () => {
       <div className="w-full flex flex-col gap-6 flex-1 mb-18 px-2">
         <Results
           classification={analysis?.label || "Unknown"}
-          confidenceScore={(analysis?.confidence || 0.0) * 100.0}
+          confidenceScore={(analysis?.confidence || 0.0)}
           processingTime={analysis?.processing_ms || 0.0}
           lesionROI={analysis?.roi_b64 || ""}
           originalPhoto={originalPhoto || ""}
@@ -93,10 +93,14 @@ const Page = () => {
 
       </div>
       <div ref={messagesEndRef} />
-      <div className="w-full flex flex-col items-center justify-center gap-2 sticky bottom-0">
-        <SampleQueries onSubmit={sendMessage} disabled={chatLoading || describeLoading}/>
-        <ChatInput chatValue={chatValue} setChatValue={setChatValue} onSubmit={sendMessage} onAbort={abortChat} loading={chatLoading} />
-      </div>
+      {
+        analysis.confidence > 0.87 && (
+          <div className="w-full flex flex-col items-center justify-center gap-2 sticky bottom-0">
+            <SampleQueries onSubmit={sendMessage} disabled={chatLoading || describeLoading}/>
+            <ChatInput chatValue={chatValue} setChatValue={setChatValue} onSubmit={sendMessage} onAbort={abortChat} loading={chatLoading} />
+          </div>
+        )
+      }
     </div>
   );
 };
