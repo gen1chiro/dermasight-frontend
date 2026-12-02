@@ -75,7 +75,7 @@ const Performance = () => {
             <h3 id="performance-llm" className="font-serif text-4xl md:text-5xl">
               Large Language Model
             </h3>
-            <p className="text-base text-stone-600">Powered by Groq</p>
+            <p className="text-base text-stone-600">Powered by Groq & Gemini</p>
           </div>
           <p className="max-w-4xl font-sans text-xl leading-relaxed text-stone-700 md:text-2xl">
             Our datasets are reviewed in collaboration with dermatologist experts.

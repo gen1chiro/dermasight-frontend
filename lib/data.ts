@@ -36,9 +36,9 @@ export const performanceData = [
     id: "segmentation",
     name: "Segmentation Model",
     scores: [
-      { dataset: "Training", f1: 0.940 },
-      { dataset: "Validation", f1: 0.848 },
-      { dataset: "Test", f1: 0.767 },
+      { dataset: "Training", f1: 0.9295 },
+      { dataset: "Validation", f1: 0.8446 },
+      { dataset: "Test", f1: 0.8544 },
     ],
   },
   {
@@ -46,8 +46,8 @@ export const performanceData = [
     name: "Classification Model",
     scores: [
       { dataset: "Training", f1: 0.993 },
-      { dataset: "Validation", f1: 0.873 },
-      { dataset: "Test", f1: 0.826 },
+      { dataset: "Validation", f1: 0.8633 },
+      { dataset: "Test", f1: 0.8325 },
     ],
   },
 ];
